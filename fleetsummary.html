@@ -1,0 +1,2908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+
+<style>
+  :root{
+    --navy:#0A1A2F;
+    --navy-2:#132C4D;
+    --steel:#1E3A6B;
+    --gold:#C9962C;
+    --gold-deep:#9C7317;
+    --gold-bg:#FBF1DD;
+    --bg:#F3F4F7;
+    --card:#FFFFFF;
+    --border:#E4E7EE;
+    --border-soft:#EEF1F5;
+    --slate:#61728A;
+    --ink:#0E1826;
+    --success:#0B7E4B;
+    --success-bg:#DFF3E8;
+    --danger:#B22234;
+    --danger-bg:#FBE3E5;
+    --warn:#A9791F;
+    --warn-bg:#FBF0D6;
+    --info:#1E3A6B;
+    --info-bg:#E4ECFA;
+    --radius-lg:18px;
+    --radius:12px;
+    --radius-sm:8px;
+    --shadow-sm:0 1px 2px rgba(14,24,38,0.04), 0 1px 1px rgba(14,24,38,0.03);
+    --shadow-md:0 8px 24px rgba(14,24,38,0.07);
+    --shadow-lg:0 24px 60px rgba(8,18,32,0.35);
+    --topbar-height: 70px;
+  }
+  *{margin:0;box-sizing:border-box;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    padding-top: var(--topbar-height);
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  .topbar{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;
+    padding:0;
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:1000;
+    width:100%;
+    border-bottom:2px solid var(--gold);
+    height:var(--topbar-height);
+    display:flex;
+    align-items:center;
+  }
+  .topbar-inner{
+    max-width:1400px;
+    width:100%;
+    margin:0 auto;
+    padding:0 28px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .topbar-left{display:flex;align-items:center;gap:12px;}
+  .topbar-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .live-pill{
+    font-size:12px;
+    color:#B8E6D3;
+    background:rgba(8,116,67,0.25);
+    padding:5px 12px;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .live-dot{
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    background:#39C58B;
+    box-shadow:0 0 0 3px rgba(57,197,139,0.25);
+    animation:pulse-dot 1.5s ease-in-out infinite;
+  }
+  @keyframes pulse-dot{
+    0%,100%{opacity:1;transform:scale(1);}
+    50%{opacity:0.5;transform:scale(0.85);}
+  }
+  .btn-outline{
+    background:transparent;
+    color:#fff;
+    border:1px solid rgba(255,255,255,0.28);
+    padding:9px 16px;
+    border-radius:9px;
+    font-weight:600;
+    font-size:13px;
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    transition:.15s;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+  }
+  .btn-outline:hover{background:rgba(255,255,255,0.1);}
+  .btn-outline i{font-size:12px;}
+
+  .shell{max-width:1400px;margin:0 auto;padding:22px 28px 60px;}
+
+  .main-nav{
+    display:flex;gap:6px;background:var(--card);
+    border:1px solid var(--border);border-radius:14px;
+    padding:6px;margin-bottom:22px;flex-wrap:wrap;
+    box-shadow:var(--shadow-sm);
+  }
+  .main-nav-btn{
+    flex:1;min-width:160px;
+    padding:12px 20px;border:none;background:transparent;
+    border-radius:10px;font-size:13.5px;font-weight:700;
+    color:var(--slate);cursor:pointer;transition:.18s;
+    font-family:'Inter',sans-serif;
+    display:flex;align-items:center;justify-content:center;gap:9px;
+  }
+  .main-nav-btn:hover{background:var(--border-soft);color:var(--ink);}
+  .main-nav-btn.active{
+    background:var(--navy);color:#fff;
+    box-shadow:0 6px 16px rgba(10,26,47,0.28);
+  }
+  .main-nav-btn .nb-badge{
+    background:rgba(255,255,255,0.18);
+    padding:1px 9px;border-radius:20px;font-size:10.5px;font-weight:700;
+  }
+  .main-nav-btn:not(.active) .nb-badge{background:var(--border-soft);color:var(--slate);}
+  .main-nav-btn.active .nb-badge{background:rgba(255,255,255,0.2);}
+
+  .view{display:none;animation:fadeIn .25s ease;}
+  .view.active{display:block;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .section-head{
+    display:flex;justify-content:space-between;align-items:center;
+    margin-bottom:18px;flex-wrap:wrap;gap:12px;
+  }
+  .section-head h2{
+    font-family:'Space Grotesk',sans-serif;font-size:1.28rem;font-weight:700;
+    display:flex;align-items:center;gap:10px;color:var(--navy);
+  }
+  .section-head h2 i{color:var(--gold-deep);}
+  .section-head p{color:var(--slate);font-size:13px;margin-top:3px;}
+
+  .btn{
+    border:none;border-radius:9px;font-family:'Inter',sans-serif;
+    font-weight:700;cursor:pointer;transition:.15s;display:inline-flex;
+    align-items:center;gap:7px;
+  }
+  .btn-refresh{background:var(--navy);color:#fff;padding:9px 20px;font-size:13px;}
+  .btn-refresh:hover{background:var(--steel);transform:translateY(-1px);}
+  .btn-gold{background:var(--gold);color:var(--navy);padding:9px 20px;font-size:13px;}
+  .btn-gold:hover{background:#D8AA45;}
+  .btn-success{background:var(--success);color:#fff;padding:7px 16px;font-size:12px;}
+  .btn-success:hover{background:#096b40;}
+  .btn-danger{background:var(--danger);color:#fff;padding:7px 16px;font-size:12px;}
+  .btn-danger:hover{background:#961d2c;}
+  .btn-ghost{background:var(--border-soft);color:var(--ink);padding:7px 16px;font-size:12px;}
+  .btn-ghost:hover{background:#E4E8EF;}
+  .btn-outline{border:1.5px solid var(--border);color:var(--ink);padding:7px 16px;font-size:12px;background:#fff;}
+  .btn-outline:hover{border-color:var(--steel);color:var(--steel);}
+
+  .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-bottom:26px;}
+  .stat-card{
+    background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+    padding:18px 20px;display:flex;align-items:center;gap:15px;
+    transition:.2s;position:relative;overflow:hidden;
+  }
+  .stat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);border-color:#D5DCE7;}
+  .stat-card .icon-box{
+    width:46px;height:46px;border-radius:12px;display:flex;align-items:center;
+    justify-content:center;font-size:19px;color:#fff;flex-shrink:0;
+  }
+  .icon-box.navy{background:var(--navy);}
+  .icon-box.steel{background:var(--steel);}
+  .icon-box.gold{background:var(--gold);color:var(--navy);}
+  .icon-box.green{background:var(--success);}
+  .icon-box.red{background:var(--danger);}
+  .icon-box.purple{background:#6D4FA6;}
+  .stat-card .num{font-family:'Space Grotesk',sans-serif;font-size:26px;font-weight:700;color:var(--navy);line-height:1;}
+  .stat-card .lbl{font-size:12.5px;color:var(--slate);margin-top:4px;font-weight:600;}
+
+  .selector-bar{
+    display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;
+    background:var(--card);padding:14px 20px;border-radius:var(--radius);border:1px solid var(--border);
+  }
+  .selector-bar label{font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;font-size:13.5px;}
+  .selector-bar select{
+    padding:10px 16px;border:1.5px solid var(--border);border-radius:10px;
+    font-size:13.5px;background:#fff;font-family:'Inter',sans-serif;min-width:220px;cursor:pointer;
+  }
+  .selector-bar select:focus{outline:none;border-color:var(--steel);box-shadow:0 0 0 3px rgba(30,58,107,.12);}
+  .status-pill{background:var(--border-soft);padding:5px 16px;border-radius:30px;font-size:12.5px;color:var(--ink);font-weight:600;}
+
+  .vessel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
+  .vessel-card{
+    background:var(--card);border-radius:var(--radius-lg);padding:18px 20px;
+    border:1px solid var(--border);transition:.2s;
+  }
+  .vessel-card:hover{border-color:#D5DCE7;box-shadow:var(--shadow-md);transform:translateY(-2px);}
+  .vessel-card .v-name{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;color:var(--navy);
+    display:flex;justify-content:space-between;align-items:baseline;
+    border-bottom:1px solid var(--border-soft);padding-bottom:9px;margin-bottom:10px;
+  }
+  .vessel-card .v-name .imo{font-weight:500;font-size:.72rem;color:var(--slate);font-family:'IBM Plex Mono',monospace;}
+  .vessel-card .v-company{font-size:.72rem;color:var(--slate);margin-bottom:10px;text-transform:uppercase;letter-spacing:.3px;font-weight:600;}
+  .v-row{display:flex;justify-content:space-between;padding:6px 0;font-size:.87rem;border-bottom:1px dashed var(--border-soft);}
+  .v-row .l{color:var(--slate);}
+  .v-row .val{font-weight:700;color:var(--navy);}
+  .v-row .val.green{color:var(--success);}
+  .v-row .val.gold{color:var(--gold-deep);}
+  .tag-row{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;}
+  .tag{font-size:.68rem;background:var(--border-soft);padding:3px 12px;border-radius:30px;color:var(--ink);font-weight:600;}
+  .tag.onboard{background:var(--success-bg);color:var(--success);}
+  .tag.joining{background:var(--warn-bg);color:var(--warn);}
+
+  .empty-box{
+    grid-column:1/-1;text-align:center;padding:56px 20px;color:var(--slate);
+    background:var(--card);border-radius:var(--radius-lg);border:2px dashed var(--border);
+  }
+  .empty-box i{font-size:32px;opacity:.35;margin-bottom:10px;display:block;}
+  .skel{background:var(--card);border-radius:var(--radius-lg);padding:18px 20px;border:1px solid var(--border);}
+  .skel-line{height:12px;border-radius:4px;margin-bottom:8px;background:linear-gradient(90deg,#EEF1F5 25%,#E3E7EE 50%,#EEF1F5 75%);background-size:200% 100%;animation:shimmer 1.4s infinite;}
+  .skel-line:last-child{margin-bottom:0;}
+  .skel-line.short{width:55%;} .skel-line.med{width:78%;}
+  @keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+  .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+  .pill-btn{
+    padding:8px 18px;border:1.5px solid var(--border);border-radius:30px;background:#fff;
+    cursor:pointer;font-weight:700;font-size:12.5px;color:var(--ink);transition:.15s;
+    font-family:'Inter',sans-serif;display:flex;align-items:center;gap:7px;
+  }
+  .pill-btn:hover:not(.active){background:var(--border-soft);border-color:#CBD3E0;}
+  .pill-btn.active{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .pill-btn .ct{background:rgba(0,0,0,0.06);padding:1px 8px;border-radius:20px;font-size:10.5px;}
+  .pill-btn.active .ct{background:rgba(255,255,255,0.2);}
+
+  .rank-filter-wrap{
+    display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px;
+    background:var(--card);padding:12px 18px;border-radius:var(--radius);border:1px solid var(--border);
+  }
+  .rank-filter-wrap label{
+    font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;
+    font-size:13px;white-space:nowrap;
+  }
+  .rank-filter-wrap label i{color:var(--gold-deep);}
+  .rank-select{
+    padding:10px 16px;border:1.5px solid var(--border);border-radius:10px;
+    font-size:13.5px;background:#fff;font-family:'Inter',sans-serif;
+    min-width:240px;cursor:pointer;font-weight:600;color:var(--navy);
+    transition:.15s;
+  }
+  .rank-select:hover{border-color:#CBD3E0;}
+  .rank-select:focus{outline:none;border-color:var(--steel);box-shadow:0 0 0 3px rgba(30,58,107,.12);}
+  .rank-selected-pill{
+    display:inline-flex;align-items:center;gap:7px;
+    background:var(--info-bg);color:var(--info);
+    padding:6px 14px;border-radius:30px;font-size:12px;font-weight:700;
+    border:1px solid #C7D8F2;
+  }
+  .rank-selected-pill .clear-x{
+    background:rgba(30,58,107,0.12);border:none;width:18px;height:18px;
+    border-radius:50%;cursor:pointer;font-size:10px;color:var(--info);
+    display:flex;align-items:center;justify-content:center;transition:.15s;
+  }
+  .rank-selected-pill .clear-x:hover{background:rgba(30,58,107,0.25);}
+
+  .toolbar{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;}
+  .toolbar input{
+    flex:1;min-width:220px;padding:11px 16px;border-radius:10px;border:1.5px solid var(--border);
+    font-size:13.5px;background:#fff;font-family:'Inter',sans-serif;
+  }
+  .toolbar input:focus{outline:none;border-color:var(--steel);}
+
+  .table-wrap{overflow-x:auto;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--card);}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  thead th{
+    background:#FAFBFC;padding:13px 18px;text-align:left;font-weight:700;
+    color:var(--slate);border-bottom:1.5px solid var(--border);font-size:11px;
+    text-transform:uppercase;letter-spacing:.5px;
+  }
+  tbody td{padding:13px 18px;border-bottom:1px solid var(--border-soft);vertical-align:middle;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:#FAFCFE;}
+
+  .id-chip{font-family:'IBM Plex Mono',monospace;background:var(--border-soft);padding:2px 10px;border-radius:6px;font-size:11.5px;color:var(--steel);font-weight:600;}
+  .gold-chip{
+    font-family:'IBM Plex Mono',monospace;background:linear-gradient(135deg,var(--gold-bg),#F6E3B8);
+    color:var(--gold-deep);padding:2px 11px;border-radius:6px;font-size:11.5px;font-weight:700;
+    border:1px solid #E9CE8B;
+  }
+
+  .status-badge{display:inline-flex;align-items:center;gap:5px;padding:4px 13px;border-radius:30px;font-size:11.5px;font-weight:700;}
+  .status-badge.verified,.status-badge.pass,.status-badge.eligible,.status-badge.ready{background:var(--success-bg);color:var(--success);}
+  .status-badge.pending{background:var(--warn-bg);color:var(--warn);}
+  .status-badge.rejected,.status-badge.fail{background:var(--danger-bg);color:var(--danger);}
+  .status-badge.onboard,.status-badge.info{background:var(--info-bg);color:var(--info);}
+
+  .view-btn{
+    background:var(--navy);color:#fff;border:none;padding:7px 16px;border-radius:8px;
+    font-size:12px;font-weight:700;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px;
+  }
+  .view-btn:hover{background:var(--steel);}
+
+  .table-empty{text-align:center;padding:44px;color:var(--slate);}
+  .table-empty i{font-size:36px;display:block;margin-bottom:10px;opacity:.3;}
+
+  .review-overlay{
+    position:fixed;inset:0;background:var(--bg);z-index:1000;
+    display:none;flex-direction:column;
+  }
+  .review-overlay.active{display:flex;}
+
+  .review-topbar{
+    background:linear-gradient(135deg,var(--navy) 0%,var(--navy-2) 100%);
+    color:#fff;padding:16px 26px;display:flex;justify-content:space-between;align-items:center;
+    flex-wrap:wrap;gap:12px;box-shadow:0 2px 12px rgba(10,26,47,.25);flex-shrink:0;
+  }
+  .review-topbar .rt-left{display:flex;align-items:center;gap:14px;min-width:0;}
+  .btn-back{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);color:#fff;
+    padding:9px 16px;border-radius:9px;font-weight:700;cursor:pointer;font-size:13px;
+    font-family:'Inter',sans-serif;display:flex;align-items:center;gap:8px;flex-shrink:0;
+  }
+  .btn-back:hover{background:rgba(255,255,255,.18);}
+  .rt-identity{min-width:0;}
+  .rt-identity .rt-name{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .rt-identity .rt-sub{font-size:12px;color:#A9BEDA;margin-top:1px;}
+  .status-badge-lg{padding:6px 18px;border-radius:40px;font-size:.78rem;font-weight:700;flex-shrink:0;}
+  .status-badge-lg.approved{background:var(--success);color:#fff;}
+  .status-badge-lg.rejected{background:var(--danger);color:#fff;}
+  .status-badge-lg.pending{background:var(--gold);color:var(--navy);}
+
+  .review-body{flex:1;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden;min-height:0;}
+  @media (max-width:980px){.review-body{grid-template-columns:1fr;overflow:auto;}}
+
+  .review-main{overflow-y:auto;padding:26px 30px 100px;border-right:1px solid var(--border);}
+  @media (max-width:980px){.review-main{border-right:none;padding-bottom:26px;}}
+
+  .review-doc-pane{
+    background:#0E1826;display:flex;flex-direction:column;overflow:hidden;min-height:0;
+  }
+  @media (max-width:980px){.review-doc-pane{min-height:70vh;}}
+  .doc-pane-head{
+    padding:14px 20px;background:#152238;border-bottom:1px solid rgba(255,255,255,.08);
+    display:flex;justify-content:space-between;align-items:center;flex-shrink:0;
+  }
+  .doc-pane-head h4{color:#fff;font-size:13.5px;display:flex;align-items:center;gap:9px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .doc-pane-head .dp-actions{display:flex;gap:8px;flex-shrink:0;}
+  .doc-pane-body{flex:1;overflow-y:auto;display:flex;align-items:center;justify-content:center;padding:18px;min-height:0;}
+  .doc-pane-body iframe{width:100%;height:100%;border:none;border-radius:8px;background:#fff;}
+  .doc-pane-body img{max-width:100%;max-height:100%;border-radius:8px;}
+  .doc-placeholder{color:#5B7196;text-align:center;padding:30px;}
+  .doc-placeholder i{font-size:44px;opacity:.4;margin-bottom:14px;display:block;}
+  .doc-placeholder p{font-size:13.5px;line-height:1.6;}
+  .btn-doc-mini{
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;
+    padding:5px 13px;border-radius:7px;font-size:11.5px;font-weight:600;cursor:pointer;
+    font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:5px;
+  }
+  .btn-doc-mini:hover{background:rgba(255,255,255,.18);}
+
+  .rv-section-title{
+    font-family:'Space Grotesk',sans-serif;font-size:1rem;font-weight:700;color:var(--navy);
+    margin:26px 0 14px;padding-bottom:9px;border-bottom:2px solid var(--border-soft);
+    display:flex;align-items:center;gap:9px;
+  }
+  .rv-section-title:first-child{margin-top:0;}
+  .rv-section-title i{color:var(--gold-deep);}
+  .rv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+  .rv-item{background:var(--card);padding:11px 15px;border-radius:10px;border:1px solid var(--border);}
+  .rv-item .lbl{font-size:.66rem;font-weight:700;text-transform:uppercase;color:var(--slate);letter-spacing:.5px;}
+  .rv-item .val{font-size:.9rem;font-weight:600;color:var(--ink);margin-top:3px;word-break:break-word;}
+  .rv-item .val.empty{color:#A6B1C2;font-weight:400;}
+  .rv-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--card);}
+  .rv-table{width:100%;border-collapse:collapse;font-size:.86rem;}
+  .rv-table th{background:#F3F5F9;color:var(--slate);font-size:.66rem;text-transform:uppercase;letter-spacing:.5px;text-align:left;padding:9px 14px;}
+  .rv-table td{padding:9px 14px;border-top:1px solid var(--border);color:var(--ink);font-weight:600;word-break:break-word;vertical-align:middle;}
+  .rv-table td:first-child{width:38%;color:var(--slate);font-weight:700;font-size:.78rem;}
+  .rv-table .btn-doc{margin-right:6px;}
+
+
+  .doc-card-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;}
+  .doc-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;transition:.15s;}
+  .doc-card:hover{border-color:#D5DCE7;box-shadow:var(--shadow-sm);}
+  .doc-card strong{display:block;color:var(--navy);font-size:.9rem;margin-bottom:2px;}
+  .doc-card .meta{font-size:.78rem;color:var(--slate);margin-top:3px;line-height:1.5;}
+  .doc-card .meta i{width:15px;color:#A6B1C2;}
+  .doc-card .dc-actions{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap;}
+  .btn-doc{
+    background:var(--steel);color:#fff;border:none;padding:5px 13px;border-radius:7px;
+    font-size:11px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;
+    display:inline-flex;align-items:center;gap:5px;transition:.15s;
+  }
+  .btn-doc:hover{background:var(--navy);}
+  .btn-doc.dl{background:var(--border-soft);color:var(--ink);}
+  .btn-doc.dl:hover{background:#E4E8EF;}
+
+  .profile-photo-wrap{display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:16px;}
+  .profile-photo{width:84px;height:84px;border-radius:14px;object-fit:cover;border:2px solid var(--border);flex-shrink:0;}
+
+  .review-actions{
+    padding:16px 30px;background:var(--card);border-top:1px solid var(--border);
+    display:flex;gap:12px;justify-content:flex-end;flex-shrink:0;flex-wrap:wrap;
+  }
+  .btn-lg{padding:11px 28px;border:none;border-radius:40px;font-size:.88rem;font-weight:700;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif;display:flex;align-items:center;gap:8px;}
+  .btn-lg.approve{background:var(--success);color:#fff;}
+  .btn-lg.approve:hover:not(:disabled){background:#096b40;transform:translateY(-1px);box-shadow:0 6px 18px rgba(11,126,75,.28);}
+  .btn-lg.reject{background:var(--danger);color:#fff;}
+  .btn-lg.reject:hover:not(:disabled){background:#961d2c;transform:translateY(-1px);box-shadow:0 6px 18px rgba(178,34,52,.24);}
+  .btn-lg.disabled{background:var(--border-soft);color:var(--slate);cursor:default;}
+
+  .modal-backdrop{
+    position:fixed;inset:0;background:rgba(8,21,39,.55);display:none;align-items:center;
+    justify-content:center;padding:24px;z-index:900;backdrop-filter:blur(3px);
+  }
+  .modal-backdrop.active{display:flex;}
+  .modal-card{background:var(--card);border-radius:18px;max-width:600px;width:100%;overflow:hidden;box-shadow:var(--shadow-lg);max-height:88vh;display:flex;flex-direction:column;}
+  .modal-card-head{background:var(--navy);color:#fff;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
+  .modal-card-head h3{font-family:'Space Grotesk',sans-serif;font-size:16px;display:flex;align-items:center;gap:9px;}
+  .modal-x{background:rgba(255,255,255,.12);border:none;color:#fff;width:30px;height:30px;border-radius:8px;font-size:14px;cursor:pointer;}
+  .modal-card-body{padding:22px 24px;overflow-y:auto;}
+
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--navy);color:#fff;padding:13px 22px;border-radius:11px;font-size:13px;
+    font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:2000;
+    display:flex;align-items:center;gap:9px;box-shadow:var(--shadow-lg);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+  .toast.success{background:var(--success);}
+  .toast.error{background:var(--danger);}
+  .toast.info{background:var(--steel);}
+
+  /* ===== NOTIFICATION BELL ===== */
+  .notif-wrap { position: relative; }
+  .notif-bell {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #fff;
+    width: 38px; height: 38px;
+    border-radius: 10px; cursor: pointer;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; transition: 0.18s;
+  }
+  .notif-bell:hover { background: rgba(255,255,255,0.2); }
+  .notif-bell.has-new { animation: bellShake 0.6s ease-in-out; }
+  @keyframes bellShake {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(-12deg); }
+    50% { transform: rotate(12deg); }
+    75% { transform: rotate(-8deg); }
+  }
+  .notif-badge {
+    position: absolute; top: -6px; right: -6px;
+    background: #ef4444; color: #fff;
+    font-size: 10px; font-weight: 700;
+    min-width: 18px; height: 18px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 5px;
+    border: 2px solid var(--navy);
+    animation: pulseBadge 1.5s ease-in-out infinite;
+  }
+  @keyframes pulseBadge {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  .notif-panel {
+    position: absolute; top: 50px; right: 0;
+    width: 380px; max-height: 480px;
+    background: #fff; border-radius: 14px;
+    box-shadow: 0 16px 48px rgba(8,18,32,0.25);
+    border: 1px solid var(--border);
+    z-index: 2000; display: none;
+    flex-direction: column; overflow: hidden;
+    animation: notifDrop 0.2s ease;
+  }
+  .notif-panel.show { display: flex; }
+  @keyframes notifDrop {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .notif-header {
+    padding: 14px 18px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--steel) 100%);
+    color: #fff;
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 700; font-size: 13.5px;
+  }
+  .notif-header .notif-clear {
+    background: rgba(255,255,255,0.15);
+    border: none; color: #fff;
+    padding: 5px 12px; border-radius: 20px;
+    font-size: 11px; font-weight: 700;
+    cursor: pointer; font-family: 'Inter', sans-serif;
+    transition: 0.15s;
+  }
+  .notif-header .notif-clear:hover { background: rgba(255,255,255,0.3); }
+  .notif-list { flex: 1; overflow-y: auto; max-height: 400px; }
+  .notif-list::-webkit-scrollbar { width: 4px; }
+  .notif-list::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 16px; }
+  .notif-item {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border-soft);
+    display: flex; gap: 12px;
+    cursor: pointer; transition: 0.15s;
+    position: relative;
+  }
+  .notif-item:hover { background: #F8FAFC; }
+  .notif-item.unread { background: #EFF6FF; }
+  .notif-item.unread::before {
+    content: ''; position: absolute;
+    left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--steel);
+  }
+  .notif-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; flex-shrink: 0;
+  }
+  .notif-icon.blue { background: #DBEAFE; color: #1E40AF; }
+  .notif-icon.green { background: #D1FAE5; color: #065F46; }
+  .notif-icon.orange { background: #FEF3C7; color: #92400E; }
+  .notif-icon.purple { background: #EDE7F8; color: #6D4FA6; }
+  .notif-icon.red { background: #FEE2E2; color: #991B1B; }
+  .notif-icon.gold { background: #FBF1DD; color: #9C7317; }
+  .notif-content { flex: 1; min-width: 0; }
+  .notif-title { font-weight: 700; font-size: 13px; color: var(--navy); margin-bottom: 3px; }
+  .notif-text { font-size: 12px; color: var(--slate); line-height: 1.4; word-break: break-word; }
+  .notif-time { font-size: 10.5px; color: #94A3B8; margin-top: 5px; display: flex; align-items: center; gap: 5px; }
+  .notif-empty { padding: 48px 20px; text-align: center; color: #94A3B8; }
+  .notif-empty i { font-size: 32px; margin-bottom: 10px; opacity: 0.4; }
+  .notif-empty p { font-size: 13px; }
+  .notif-toast {
+    position: fixed; top: 90px; right: 24px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--steel) 100%);
+    color: #fff; padding: 14px 20px;
+    border-radius: 12px;
+    box-shadow: 0 12px 32px rgba(8,18,32,0.28);
+    z-index: 3000; max-width: 360px;
+    display: flex; gap: 12px; align-items: flex-start;
+    animation: toastIn 0.3s ease;
+    cursor: pointer;
+  }
+  @keyframes toastIn {
+    from { opacity: 0; transform: translateX(60px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .notif-toast i { font-size: 18px; margin-top: 2px; }
+  .notif-toast .toast-body { flex: 1; }
+  .notif-toast .toast-title { font-weight: 700; font-size: 13px; margin-bottom: 3px; }
+  .notif-toast .toast-text { font-size: 12px; opacity: 0.9; line-height: 1.4; }
+  @media (max-width: 640px) {
+    .notif-panel { width: 320px; right: -60px; }
+    .notif-toast { right: 12px; left: 12px; max-width: none; }
+  }
+
+  @media (max-width:768px){
+    .shell{padding:14px 14px 40px;}
+    .topbar-inner{padding:0 16px;}
+    .main-nav-btn{font-size:11.5px;padding:9px 12px;min-width:auto;}
+    .main-nav-btn i{display:none;}
+    .stat-grid{grid-template-columns:1fr 1fr;}
+    .selector-bar{flex-direction:column;align-items:stretch;}
+    .selector-bar select{min-width:100%;}
+    .rank-filter-wrap{flex-direction:column;align-items:stretch;}
+    .rank-select{min-width:100%;}
+  }
+  @media (max-width:480px){
+    .stat-grid{grid-template-columns:1fr;}
+  }
+
+/* Client Portal status tracker (Admin view) */
+.client-tracking-table th,.client-tracking-table td{vertical-align:middle;padding:12px 10px}
+.client-tracking-table td:nth-child(5){min-width:680px}
+.ct-track-wrap{display:flex;align-items:flex-start;gap:0;font-size:10px;width:100%;min-width:650px}
+.ct-track-step{display:flex;flex-direction:column;align-items:center;flex:1 1 0;position:relative;min-width:56px}
+.ct-track-step .dot{width:23px;height:23px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:2px solid #dbe2ea;background:#fff;color:#64748b;z-index:1}
+.ct-track-step .lbl{margin-top:5px;font-size:9px;color:#64748b;text-align:center;line-height:1.2;font-weight:700;white-space:nowrap}
+.ct-track-line{position:absolute;top:10px;left:50%;width:100%;height:2px;background:#dbe2ea;z-index:0}
+.ct-track-step:last-child .ct-track-line{display:none}
+.ct-track-step.done .dot{background:#0b7e4b;border-color:#0b7e4b;color:#fff}.ct-track-step.done .lbl{color:#0b7e4b}.ct-track-step.done .ct-track-line{background:#0b7e4b}
+.ct-track-step.active .dot{background:#1e3a6b;border-color:#1e3a6b;color:#fff}.ct-track-step.active .lbl{color:#1e3a6b}
+.ct-track-step.rejected .dot{background:#b22234;border-color:#b22234;color:#fff}.ct-track-step.rejected .lbl{color:#b22234}.ct-track-step.rejected .ct-track-line{background:#b22234}
+.ct-track-step.med-green .dot,.ct-track-step.visa-green .dot{background:#0b7e4b;border-color:#0b7e4b;color:#fff}
+.ct-track-step.med-green .lbl,.ct-track-step.visa-green .lbl{color:#0b7e4b}
+.ct-track-step.med-orange .dot{background:#a9791f;border-color:#a9791f;color:#fff}.ct-track-step.med-orange .lbl{color:#a9791f}
+.ct-track-step.med-blue .dot{background:#2563eb;border-color:#2563eb;color:#fff}.ct-track-step.med-blue .lbl{color:#2563eb}
+.ct-track-step.med-red .dot,.ct-track-step.visa-red .dot{background:#b22234;border-color:#b22234;color:#fff}.ct-track-step.med-red .lbl,.ct-track-step.visa-red .lbl{color:#b22234}
+.ct-result{display:inline-block;font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;margin-top:3px;white-space:nowrap;background:#e4ecfa;color:#1e3a6b}
+.ct-result.g{background:#dff3e8;color:#0b7e4b}.ct-result.o{background:#fbf0d6;color:#a9791f}.ct-result.r{background:#fbe3e5;color:#b22234}.ct-result.b{background:#e4ecfa;color:#1e3a6b}
+@media(max-width:900px){.client-tracking-table td:nth-child(5){min-width:680px}}
+
+
+/* ===================== Professional UI refresh ===================== */
+:root{--topbar-height:60px;--bg:#F5F7FA;--radius-lg:12px;--radius:10px}
+body{font-size:14px;color:#1B2638}
+.topbar{box-shadow:0 1px 0 rgba(255,255,255,.06)}
+.shell{padding:20px 28px 56px}
+
+/* tabs: clean underline style instead of heavy navy blocks */
+.main-nav{background:transparent;border:none;border-bottom:1px solid var(--border);border-radius:0;box-shadow:none;padding:0;gap:4px;margin-bottom:22px}
+.main-nav-btn{flex:none;min-width:0;padding:12px 18px;border-radius:0;background:transparent;color:var(--slate);font-weight:600;border-bottom:2px solid transparent;margin-bottom:-1px}
+.main-nav-btn:hover{background:transparent;color:var(--navy)}
+.main-nav-btn.active{background:transparent;color:var(--navy);box-shadow:none;border-bottom-color:var(--gold)}
+.main-nav-btn .nb-badge,.main-nav-btn:not(.active) .nb-badge,.main-nav-btn.active .nb-badge{background:var(--border-soft);color:var(--slate);font-weight:700;padding:1px 8px}
+.main-nav-btn.active .nb-badge{background:var(--navy);color:#fff}
+
+.section-head{margin-bottom:16px}
+.section-head h2{font-size:1.2rem}
+.section-head h2 i{font-size:.95em}
+.section-head p{font-size:12.5px;margin-top:4px}
+.btn-refresh{background:#fff;color:var(--navy);border:1px solid var(--border);padding:8px 16px;font-weight:600;box-shadow:var(--shadow-sm)}
+.btn-refresh:hover{background:var(--border-soft);transform:none}
+
+/* soften other pages' stat cards too */
+.stat-card{padding:14px 16px;border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.stat-card:hover{transform:none;box-shadow:var(--shadow-sm);border-color:var(--border)}
+.stat-card .icon-box{width:38px;height:38px;font-size:16px;border-radius:10px}
+.stat-card .num{font-size:22px}
+.stat-grid{gap:12px;margin-bottom:18px}
+
+/* KPI strip */
+.kpi-strip{display:grid;grid-template-columns:repeat(5,1fr);background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:14px;overflow:hidden}
+.kpi{padding:14px 20px;border-left:1px solid var(--border-soft);position:relative}
+.kpi:first-child{border-left:none}
+.kpi::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--navy);opacity:.0}
+.kpi.ok::before{background:var(--success);opacity:1}.kpi.warn::before{background:var(--warn);opacity:1}
+.kpi.bad::before{background:var(--danger);opacity:1}.kpi.info::before{background:var(--steel);opacity:1}
+.kpi-num{font-family:'Space Grotesk',sans-serif;font-size:24px;font-weight:700;color:var(--navy);line-height:1.1}
+.kpi-lbl{font-size:12px;color:var(--slate);font-weight:600;margin-top:3px}
+
+/* one filter card */
+.filter-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);padding:14px 16px;margin-bottom:14px}
+.seg-control{display:inline-flex;background:var(--border-soft);border-radius:10px;padding:3px;gap:2px;margin-bottom:12px;flex-wrap:wrap}
+.seg-control .pill-btn{border:none;background:transparent;border-radius:8px;padding:6px 14px;font-size:12.5px;font-weight:600;color:var(--slate)}
+.seg-control .pill-btn:hover:not(.active){background:rgba(255,255,255,.6);border:none}
+.seg-control .pill-btn.active{background:#fff;color:var(--navy);box-shadow:0 1px 2px rgba(14,24,38,.12);border:none}
+.seg-control .pill-btn .ct,.seg-control .pill-btn.active .ct{background:var(--border-soft);color:var(--slate);font-size:10.5px}
+.seg-control .pill-btn.active .ct{background:var(--navy);color:#fff}
+.filter-row{display:flex;gap:10px;flex-wrap:wrap}
+.search-box{position:relative;flex:1 1 300px;min-width:240px}
+.search-box i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#9AA7BA;font-size:12px}
+.search-box input{width:100%;padding:10px 14px 10px 34px;border:1px solid var(--border);border-radius:9px;font-size:13px;background:#fff;font-family:'Inter',sans-serif}
+.search-box input:focus{outline:none;border-color:var(--steel);box-shadow:0 0 0 3px rgba(30,58,107,.10)}
+.filter-row .rank-select{min-width:170px;padding:10px 12px;border:1px solid var(--border);border-radius:9px;font-size:13px;font-weight:500;color:var(--ink)}
+.filter-info{font-size:12px;color:var(--slate);margin-top:10px}
+
+/* table */
+.table-wrap{border-radius:var(--radius-lg);box-shadow:var(--shadow-sm)}
+.pipeline-table{min-width:1120px;font-size:13px}
+thead th{background:#F8FAFC;padding:11px 16px;font-size:10.5px;letter-spacing:.6px;color:#6B7A90}
+tbody td{padding:12px 16px}
+.pipeline-table .th-act{text-align:right}
+.p-row.open td{background:#FAFBFD}
+.cand{display:flex;align-items:center;gap:11px;min-width:210px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--info-bg);color:var(--steel);font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.cand-name{font-weight:600;color:var(--navy);line-height:1.3}
+.cand-sub{font-size:12px;color:var(--slate);word-break:break-all}
+.dt-main{font-weight:600;color:var(--ink);white-space:nowrap}
+.dt-sub{font-size:11.5px;color:var(--slate);margin-top:2px;white-space:nowrap}
+.muted{color:#9AA7BA;font-size:12.5px}
+.gold-chip{background:var(--gold-bg);border:1px solid #EBD39A;color:var(--gold-deep);padding:2px 9px;border-radius:6px;font-size:12px}
+.status-badge{padding:3px 11px;font-size:11.5px;font-weight:600}
+.td-prog{min-width:190px}
+.stage-line{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.stage-name{font-weight:600;color:var(--navy);font-size:12.5px}
+.stage-count{font-size:11px;color:var(--slate);font-weight:600}
+.more-chip{font-size:10.5px;font-weight:700;background:var(--border-soft);color:var(--slate);padding:1px 8px;border-radius:10px}
+.seg-bar{display:flex;gap:3px;max-width:170px}
+.seg-bar i{flex:1;height:5px;border-radius:3px;background:#E2E7EF}
+.seg-bar i.done{background:var(--success)}
+.seg-bar i.cur{background:var(--steel)}
+.seg-bar.complete i.cur{background:var(--success)}
+.seg-bar i.mg{background:#0b7e4b}.seg-bar i.mo{background:#a9791f}.seg-bar i.mr{background:#b22234}
+.td-act{text-align:right;white-space:nowrap}
+.td-act{display:table-cell}
+.td-act .view-btn,.td-act .exp-btn{display:block;margin:5px 0 5px auto}
+.td-act .exp-btn{min-width:34px}
+.view-btn{background:#fff;color:var(--navy);border:1px solid var(--border);padding:6px 14px;font-weight:600}
+.view-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.exp-btn{width:30px;height:30px;margin-left:6px;border-radius:8px;border:1px solid var(--border);background:#fff;color:var(--slate);cursor:pointer;transition:.15s}
+.exp-btn:hover{background:var(--border-soft)}
+.exp-btn i{font-size:11px;transition:transform .2s}
+.exp-btn.on i{transform:rotate(180deg)}
+.exp-btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* expanded client tracking */
+.p-detail td{background:#F8FAFC;padding:14px 20px 18px 62px;border-bottom:1px solid var(--border)}
+.detail-meta{font-size:12px;color:var(--slate);margin-bottom:10px}
+.detail-meta code{font-family:'IBM Plex Mono',monospace;background:#fff;border:1px solid var(--border);padding:1px 8px;border-radius:6px;color:var(--steel)}
+.trk-item{background:#fff;border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-bottom:10px}
+.trk-item:last-child{margin-bottom:0}
+.trk-head{display:flex;gap:14px;flex-wrap:wrap;align-items:baseline;font-size:12.5px;color:var(--slate);margin-bottom:10px}
+.trk-head strong{color:var(--navy);font-size:13px}
+.trk-date{margin-left:auto;font-size:11.5px}
+.trk-scroll{overflow-x:auto;padding-bottom:4px}
+
+@media(max-width:900px){
+  .kpi-strip{grid-template-columns:repeat(2,1fr)}
+  .kpi:nth-child(odd){border-left:none}
+  .shell{padding:16px 14px 48px}
+  .p-detail td{padding-left:16px}
+}
+
+/* ===== status, gold id, send dialog ===== */
+.kpi-strip{grid-template-columns:repeat(6,1fr)}
+.kpi.muted-k::before{background:#9AA7BA;opacity:1}
+.status-badge.submitted{background:var(--info-bg);color:var(--info)}
+.status-badge.draft{background:var(--border-soft);color:var(--slate)}
+.gold-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gold-chip.held{background:var(--border-soft);border-color:var(--border);color:var(--slate)}
+.send-btn{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:7px;border:1px solid #C7D8F2;background:var(--info-bg);color:var(--info);font-size:11.5px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;transition:.15s}
+.send-btn:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.send-btn i{font-size:10px}
+
+.sc-overlay{position:fixed;inset:0;background:rgba(10,26,47,.55);z-index:9998;display:none;align-items:center;justify-content:center;padding:20px}
+.sc-overlay.on{display:flex}
+.sc-box{background:#fff;border-radius:16px;width:100%;max-width:440px;padding:22px 24px;box-shadow:var(--shadow-lg)}
+.sc-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px}
+.sc-head h3{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;color:var(--navy)}
+.sc-head p{font-size:12.5px;color:var(--slate);margin-top:3px}
+.sc-x{border:none;background:var(--border-soft);width:30px;height:30px;border-radius:50%;font-size:18px;line-height:1;color:var(--slate);cursor:pointer}
+.sc-x:hover{background:#E4E8EF}
+.sc-box label{display:block;font-size:11px;font-weight:700;color:var(--slate);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 5px}
+.sc-box select,.sc-box input{width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:9px;font-size:13.5px;background:#fff;font-family:'Inter',sans-serif;color:var(--ink)}
+.sc-box select:disabled{background:#F5F7FA;color:#9AA7BA}
+.sc-box select:focus,.sc-box input:focus{outline:none;border-color:var(--steel);box-shadow:0 0 0 3px rgba(30,58,107,.10)}
+.sc-note{font-size:12px;color:var(--warn);min-height:16px;margin-top:8px}
+.sc-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+.sc-btn{border:none;border-radius:9px;padding:10px 18px;font-size:13px;font-weight:700;cursor:pointer;font-family:'Inter',sans-serif;display:inline-flex;align-items:center;gap:7px}
+.sc-btn.ghost{background:var(--border-soft);color:var(--ink)}
+.sc-btn.primary{background:var(--navy);color:#fff}
+.sc-btn.primary:hover:not(:disabled){background:var(--steel)}
+.sc-btn:disabled{opacity:.6;cursor:not-allowed}
+@media(max-width:900px){.kpi-strip{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left"></div>
+    <div class="topbar-right">
+      <span class="live-pill"><span class="live-dot"></span> Live</span>
+      <div class="notif-wrap" id="notifWrap">
+        <button class="notif-bell" id="notifBellBtn" onclick="toggleNotifPanel(event)">
+          <i class="fas fa-bell"></i>
+          <span class="notif-badge" id="notifBadge" style="display:none;">0</span>
+        </button>
+        <div class="notif-panel" id="notifPanel">
+          <div class="notif-header">
+            <span><i class="fas fa-bell"></i> Notifications</span>
+            <button class="notif-clear" onclick="clearAllNotifications(event)">Clear All</button>
+          </div>
+          <div class="notif-list" id="notifList">
+            <div class="notif-empty">
+              <i class="fas fa-bell-slash"></i>
+              <p>No new notifications</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+
+  <div class="main-nav">
+    <button class="main-nav-btn active" data-view="verification" onclick="switchMainTab('verification')">
+      Candidates <span class="nb-badge" id="navVerBadge" title="Pending verification">0</span>
+    </button>
+  </div>
+
+  <div class="view active" id="view-verification">
+    <div class="section-head" style="justify-content:flex-end">
+      <button class="btn btn-refresh" onclick="refreshPipeline()"><i class="fas fa-sync"></i> Refresh</button>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi"><div class="kpi-num" id="verTotal">0</div><div class="kpi-lbl">Total</div></div>
+      <div class="kpi muted-k"><div class="kpi-num" id="verDraft">0</div><div class="kpi-lbl">Not submitted</div></div>
+      <div class="kpi warn"><div class="kpi-num" id="verSubmitted">0</div><div class="kpi-lbl">Submitted</div></div>
+      <div class="kpi ok"><div class="kpi-num" id="verVerified">0</div><div class="kpi-lbl">Verified</div></div>
+      <div class="kpi bad"><div class="kpi-num" id="verRejected">0</div><div class="kpi-lbl">Rejected</div></div>
+      <div class="kpi info"><div class="kpi-num" id="pipeWithClient">0</div><div class="kpi-lbl">Sent to Client</div></div>
+    </div>
+
+    <div class="filter-card">
+      <div class="seg-control">
+        <button class="pill-btn active" data-filter="all" onclick="setFilter('all')">All <span class="ct" id="badgeAll">0</span></button>
+        <button class="pill-btn" data-filter="submitted" onclick="setFilter('submitted')">Submitted <span class="ct" id="badgeSubmitted">0</span></button>
+        <button class="pill-btn" data-filter="draft" onclick="setFilter('draft')">Not submitted <span class="ct" id="badgeDraft">0</span></button>
+        <button class="pill-btn" data-filter="verified" onclick="setFilter('verified')">Verified <span class="ct" id="badgeVerified">0</span></button>
+        <button class="pill-btn" data-filter="rejected" onclick="setFilter('rejected')">Rejected <span class="ct" id="badgeRejected">0</span></button>
+      </div>
+      <div class="filter-row">
+        <div class="search-box"><i class="fas fa-search"></i>
+          <input type="text" id="verSearchInput" placeholder="Search name, email, Gold ID, rank, vessel, requisition…" oninput="applyVerificationFilters()">
+        </div>
+        <select class="rank-select" id="rankFilterSelect" onchange="onRankDropdownChange(this.value)" title="Filter by rank">
+          <option value="all">All Ranks</option>
+        </select>
+      </div>
+      <div class="filter-info" id="pipelineInfo">Loading…</div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="pipeline-table">
+        <thead><tr>
+          <th>Candidate</th><th>Rank / Vessel</th><th>Application</th><th>Gold ID</th>
+          <th>Verification</th><th>Client Tracking</th><th class="th-act">Action</th>
+        </tr></thead>
+        <tbody id="verificationTableBody">
+          <tr><td colspan="7" class="table-empty"><i class="fas fa-inbox"></i>No candidates found</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<div class="review-overlay" id="reviewOverlay">
+  <div class="review-topbar">
+    <div class="rt-left">
+      <button class="btn-back" onclick="closeReview()"><i class="fas fa-arrow-left"></i> Back</button>
+      <div class="rt-identity">
+        <div class="rt-name" id="rvUserName">User Profile</div>
+        <div class="rt-sub" id="rvUserSub">Verification review</div>
+      </div>
+    </div>
+    <span class="status-badge-lg pending" id="rvUserBadge"> Pending</span>
+  </div>
+  <div class="review-body">
+    <div class="review-main" id="rvMainContent">
+      <div style="text-align:center;padding:60px;color:var(--slate);"><i class="fas fa-spinner fa-spin" style="font-size:24px;"></i></div>
+    </div>
+    <div class="review-doc-pane">
+      <div class="doc-pane-head">
+        <h4 id="docPaneTitle"><i class="fas fa-file-alt"></i> Document Preview</h4>
+        <div class="dp-actions" id="docPaneActions"></div>
+      </div>
+      <div class="doc-pane-body" id="docPaneBody">
+        <div class="doc-placeholder">
+          <i class="fas fa-folder-open"></i>
+          <p>Select any document, certificate, or CV<br>from the left to preview it here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="review-actions" id="rvActions"></div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<div id="sendClientOverlay" class="sc-overlay" onclick="if(event.target===this)closeSendDialog()">
+  <div class="sc-box">
+    <div class="sc-head">
+      <div><h3>Send to Client</h3><p id="scCand"></p></div>
+      <button class="sc-x" onclick="closeSendDialog()" aria-label="Close">&times;</button>
+    </div>
+    <label for="scCompany">Company</label>
+    <select id="scCompany" onchange="onScCompany()"><option value="">Select company</option></select>
+    <label for="scVessel">Vessel</label>
+    <select id="scVessel" onchange="onScVessel()" disabled><option value="">Select vessel</option></select>
+    <label for="scReq">Requisition</label>
+    <select id="scReq" disabled><option value="">Select requisition</option></select>
+    <input id="scReqManual" type="text" placeholder="Requisition No." style="display:none">
+    <div class="sc-note" id="scNote"></div>
+    <div class="sc-actions">
+      <button class="sc-btn ghost" onclick="closeSendDialog()">Cancel</button>
+      <button class="sc-btn primary" id="scSendBtn" onclick="confirmSendToClient()"><i class="fas fa-paper-plane"></i> Send to Client</button>
+    </div>
+  </div>
+</div>
+
+<div id="rejectReasonOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+  <div style="background:#fff; border-radius:24px; padding:28px; max-width:480px; width:100%; font-family:'Inter',sans-serif;">
+    <h3 style="margin:0 0 6px; color:#0a1a2f;">Reject Application</h3>
+    <p style="margin:0 0 14px; color:#4a6a8a; font-size:13px;">Write the reason. It will be shown to the crew member and sent by email.</p>
+    <textarea id="rejectReasonInput" rows="4" placeholder="Rejection reason (required)" style="width:100%; padding:12px; border:2px solid #e2e8f0; border-radius:12px; font-family:inherit; font-size:14px; resize:vertical;"></textarea>
+    <div id="rejectReasonError" style="display:none; color:#dc2626; font-size:12px; margin-top:6px;">Please enter a reason.</div>
+    <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
+      <button type="button" onclick="closeRejectDialog()" style="padding:10px 22px; border:none; border-radius:40px; background:#64748b; color:#fff; font-weight:600; cursor:pointer;">Cancel</button>
+      <button type="button" id="rejectConfirmBtn" onclick="confirmRejection()" style="padding:10px 22px; border:none; border-radius:40px; background:#dc2626; color:#fff; font-weight:600; cursor:pointer;">Reject &amp; Send Email</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-storage-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyChwh9-niheSqbdncSVqz38enFw5vFubL0",
+  authDomain: "crew-manegment.firebaseapp.com",
+  projectId: "crew-manegment",
+  storageBucket: "crew-manegment.appspot.com",
+  messagingSenderId: "1010172513520",
+  appId: "1:1010172513520:web:d013bdfd44418ef2df0635",
+  measurementId: "G-L1JBQSJ8P0"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const storage = firebase.storage();
+
+// ============================================================
+// HELPERS
+// ============================================================
+function showToast(message, type = 'info', ms = 3200) {
+  const toast = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = message;
+  toast.className = `toast show ${type}`;
+  setTimeout(() => toast.classList.remove('show'), ms);
+}
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m]);
+}
+function formatDate(dateStr) {
+  if (!dateStr) return '—';
+  try {
+    return new Date(dateStr).toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+  } catch { return dateStr; }
+}
+
+// ============================================================
+// NOTIFICATION SYSTEM — SHOW ONCE (Firestore-backed)
+// ============================================================
+let notifications = [];
+let notifPanelOpen = false;
+let lastKnownUserIds = new Set();
+let isInitialLoad = true;
+let globalUserListenerUnsub = null;
+
+function getSeenNotifIds() {
+  return JSON.parse(localStorage.getItem('seenNotifIds_fleet') || '[]');
+}
+function saveSeenNotifIds(ids) {
+  localStorage.setItem('seenNotifIds_fleet', JSON.stringify(ids.slice(-500)));
+}
+function getStoredNotifications() {
+  return JSON.parse(localStorage.getItem('storedNotifications_fleet') || '[]');
+}
+function saveStoredNotifications(notifs) {
+  localStorage.setItem('storedNotifications_fleet', JSON.stringify(notifs.slice(-100)));
+}
+function getSeenResponseIds() {
+  return JSON.parse(localStorage.getItem('seenResponseIds_admin') || '[]');
+}
+function saveSeenResponseIds(ids) {
+  localStorage.setItem('seenResponseIds_admin', JSON.stringify(ids.slice(-500)));
+}
+
+// ===== Firestore-backed notification store (show once, survives refresh/logout) =====
+const NOTIF_COL = 'adminNotifications';
+const claimedNotifIds = new Set();
+const nKey = id => String(id).replace(/[\/\s]+/g, '_');
+
+async function loadNotifStore() {
+  try {
+    const snap = await db.collection(NOTIF_COL).orderBy('timestamp', 'desc').limit(100).get();
+    const stored = [];
+    const seen = new Set(getSeenNotifIds());
+    snap.forEach(d => {
+      const n = d.data();
+      claimedNotifIds.add(n.id);
+      if (n.read) seen.add(n.id);
+      if (!n.cleared) stored.push({ id:n.id, type:n.type, title:n.title, text:n.text, icon:n.icon, color:n.color, timestamp:n.timestamp, read:!!n.read });
+    });
+    saveStoredNotifications(stored);
+    saveSeenNotifIds(Array.from(seen));
+  } catch (e) { console.error('Notification store load failed:', e); }
+  renderNotifications();
+}
+
+function persistRead(ids, cleared) {
+  if (!ids || !ids.length) return;
+  const b = db.batch();
+  ids.slice(0, 400).forEach(id => b.set(db.collection(NOTIF_COL).doc(nKey(id)),
+    cleared ? { read: true, cleared: true } : { read: true }, { merge: true }));
+  b.commit().catch(e => console.error('persistRead failed:', e));
+}
+
+async function addNotification({ id, type, title, text, icon, color }) {
+  if (claimedNotifIds.has(id)) return false;
+  if (getSeenNotifIds().includes(id)) return false;
+  if (getStoredNotifications().find(n => n.id === id)) return false;
+  claimedNotifIds.add(id);
+
+  const notif = {
+    id, type, title, text,
+    icon: icon || 'fa-bell',
+    color: color || 'blue',
+    timestamp: new Date().toISOString(),
+    read: false
+  };
+
+  // Claim this notification in Firestore. Only the first claimer shows it.
+  let first = true;
+  try {
+    const ref = db.collection(NOTIF_COL).doc(nKey(id));
+    first = await db.runTransaction(async tx => {
+      const s = await tx.get(ref);
+      if (s.exists) return false;
+      tx.set(ref, notif);
+      return true;
+    });
+  } catch (e) { console.error('Notification claim failed:', e); }
+  if (!first) return false;
+
+  const notifs = getStoredNotifications();
+  notifs.unshift(notif);
+  saveStoredNotifications(notifs);
+  notifications = notifs;
+  renderNotifications();
+  showNotifToast(notif);
+  shakeBell();
+  return true;
+}
+
+function renderNotifications() {
+  const stored = getStoredNotifications();
+  const seenIds = getSeenNotifIds();
+  const unread = stored.filter(n => !seenIds.includes(n.id));
+  notifications = stored;
+
+  const list = document.getElementById('notifList');
+  const badge = document.getElementById('notifBadge');
+  if (!list || !badge) return;
+
+  if (unread.length > 0) {
+    badge.textContent = unread.length > 99 ? '99+' : unread.length;
+    badge.style.display = 'flex';
+  } else {
+    badge.style.display = 'none';
+    document.getElementById('notifBellBtn')?.classList.remove('has-new');
+  }
+
+  if (stored.length === 0) {
+    list.innerHTML = `<div class="notif-empty"><i class="fas fa-bell-slash"></i><p>No new notifications</p></div>`;
+    return;
+  }
+
+  let html = '';
+  stored.slice(0, 50).forEach(notif => {
+    const isUnread = !seenIds.includes(notif.id);
+    const time = formatNotifTime(notif.timestamp);
+    html += `
+      <div class="notif-item ${isUnread ? 'unread' : ''}" data-notif-id="${notif.id}" onclick="markNotifRead('${notif.id}')">
+        <div class="notif-icon ${notif.color}"><i class="fas ${notif.icon}"></i></div>
+        <div class="notif-content">
+          <div class="notif-title">${notif.title}</div>
+          <div class="notif-text">${notif.text}</div>
+          <div class="notif-time"><i class="far fa-clock"></i> ${time}</div>
+        </div>
+      </div>`;
+  });
+  list.innerHTML = html;
+}
+
+function formatNotifTime(ts) {
+  try {
+    const d = new Date(ts);
+    const diff = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (diff < 60) return 'Just now';
+    if (diff < 3600) return Math.floor(diff / 60) + ' min ago';
+    if (diff < 86400) return Math.floor(diff / 3600) + ' hr ago';
+    return d.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  } catch { return 'Recently'; }
+}
+
+function toggleNotifPanel(e) {
+  if (e) e.stopPropagation();
+  const panel = document.getElementById('notifPanel');
+  if (!panel) return;
+  notifPanelOpen = !notifPanelOpen;
+  panel.classList.toggle('show', notifPanelOpen);
+  if (notifPanelOpen) {
+    setTimeout(() => markAllVisibleAsRead(), 800);
+  }
+}
+function markAllVisibleAsRead() {
+  const stored = getStoredNotifications();
+  const seenIds = getSeenNotifIds();
+  const fresh = [];
+  stored.forEach(n => { if (!seenIds.includes(n.id)) { seenIds.push(n.id); fresh.push(n.id); } });
+  saveSeenNotifIds(seenIds);
+  persistRead(fresh);
+  renderNotifications();
+}
+function markNotifRead(id) {
+  const seenIds = getSeenNotifIds();
+  if (!seenIds.includes(id)) {
+    seenIds.push(id);
+    saveSeenNotifIds(seenIds);
+    persistRead([id]);
+    renderNotifications();
+  }
+}
+function clearAllNotifications(e) {
+  if (e) e.stopPropagation();
+  if (!confirm('Clear all notifications?')) return;
+  const stored = getStoredNotifications();
+  const seenIds = getSeenNotifIds();
+  stored.forEach(n => { if (!seenIds.includes(n.id)) seenIds.push(n.id); });
+  saveSeenNotifIds(seenIds);
+  persistRead(stored.map(n => n.id), true);
+  localStorage.removeItem('storedNotifications_fleet');
+  notifications = [];
+  renderNotifications();
+}
+function shakeBell() {
+  const bell = document.getElementById('notifBellBtn');
+  if (!bell) return;
+  bell.classList.remove('has-new');
+  setTimeout(() => bell.classList.add('has-new'), 50);
+  setTimeout(() => bell.classList.remove('has-new'), 1200);
+}
+function showNotifToast(notif) {
+  const toast = document.createElement('div');
+  toast.className = 'notif-toast';
+  toast.innerHTML = `
+    <i class="fas ${notif.icon}" style="color:#7DD3FC;"></i>
+    <div class="toast-body">
+      <div class="toast-title">${notif.title}</div>
+      <div class="toast-text">${notif.text}</div>
+    </div>`;
+  toast.onclick = () => { toast.remove(); toggleNotifPanel(); };
+  document.body.appendChild(toast);
+  setTimeout(() => {
+    toast.style.transition = '0.3s';
+    toast.style.opacity = '0';
+    toast.style.transform = 'translateX(60px)';
+    setTimeout(() => toast.remove(), 300);
+  }, 5000);
+}
+
+document.addEventListener('click', function(e) {
+  const wrap = document.getElementById('notifWrap');
+  const panel = document.getElementById('notifPanel');
+  if (panel && notifPanelOpen && wrap && !wrap.contains(e.target)) {
+    notifPanelOpen = false;
+    panel.classList.remove('show');
+  }
+});
+
+// ============================================================
+// GLOBAL USER LISTENER — New submission notifications
+// ============================================================
+function startGlobalUserListener() {
+  if (globalUserListenerUnsub) globalUserListenerUnsub();
+
+  globalUserListenerUnsub = db.collection('users').onSnapshot((snap) => {
+    console.log('User snapshot received. Total users:', snap.size);
+
+    snap.docChanges().forEach(change => {
+      const userId = change.doc.id;
+      const user = change.doc.data();
+
+      if (isInitialLoad && change.type === 'added' && !lastKnownUserIds.has(userId)) {
+        lastKnownUserIds.add(userId);
+        return;
+      }
+
+      if (change.type === 'added' && !lastKnownUserIds.has(userId)) {
+        lastKnownUserIds.add(userId);
+
+        const fullName = `${user.firstName || ''} ${user.surname || ''}`.trim()
+          || user.fullName
+          || user.email
+          || 'A user';
+        const rank = user.currentRank || user.selectedRank || user.lastRankHeld || 'N/A';
+        const email = user.email || 'No email';
+
+        addNotification({
+          id: 'user_' + userId,
+          type: 'verification',
+          title: 'New Application Submitted',
+          text: `${fullName} (${rank}) has submitted a new application • ${email}`,
+          icon: 'fa-user-plus',
+          color: 'blue'
+        });
+      }
+
+      if (change.type === 'modified' && !isInitialLoad) {
+        const newStatus = user.applicationStatus || '';
+        if (newStatus === 'submitted') {
+          const notifId = 'user_submitted_' + userId;
+          const seenIds = getSeenNotifIds();
+          const stored = getStoredNotifications();
+          const alreadyNotified = seenIds.includes(notifId) || stored.find(n => n.id === notifId);
+
+          if (!alreadyNotified) {
+            const fullName = `${user.firstName || ''} ${user.surname || ''}`.trim()
+              || user.fullName
+              || user.email
+              || 'A user';
+            const rank = user.currentRank || user.selectedRank || 'N/A';
+
+            addNotification({
+              id: notifId,
+              type: 'verification',
+              title: 'New Application Submitted',
+              text: `${fullName} (${rank}) has submitted their application. Email: ${user.email || 'N/A'}`,
+              icon: 'fa-user-plus',
+              color: 'blue'
+            });
+          }
+        }
+      }
+    });
+  }, (err) => {
+    console.error('Global user listener error:', err);
+  });
+}
+
+// ============================================================
+// CLIENT RESPONSE LISTENER — Accept/Reject notifications
+// ============================================================
+let clientResponseUnsub = null;
+let knownResponseIds = new Set();
+let responseInitialLoad = true;
+
+function startClientResponseListener() {
+  if (clientResponseUnsub) clientResponseUnsub();
+
+  knownResponseIds = new Set(getSeenResponseIds());
+
+  clientResponseUnsub = db.collection('clientResponses')
+    .onSnapshot((snap) => {
+      console.log('Client responses snapshot. Total:', snap.size);
+
+      snap.docChanges().forEach(change => {
+        const respId = change.doc.id;
+        const data = change.doc.data();
+
+        if (responseInitialLoad && change.type === 'added') {
+          knownResponseIds.add(respId);
+          return;
+        }
+
+        if (change.type === 'added' && !knownResponseIds.has(respId)) {
+          knownResponseIds.add(respId);
+
+          const saved = getSeenResponseIds();
+          if (!saved.includes(respId)) {
+            saved.push(respId);
+            saveSeenResponseIds(saved);
+          }
+
+          const action = (data.response || data.action || '').toLowerCase();
+          const candidateName = data.candidateName || data.userName || 'Candidate';
+          const candidateRank = data.candidateRank || data.rank || 'N/A';
+          const companyName = data.companyName || 'Client';
+          const vesselName = data.vesselName || data.targetVessel || 'N/A';
+          const reqNo = data.targetReqNo || data.reqNo || '';
+          const rejectReason = data.rejectReason || '';
+
+          const notifId = (action === 'accepted' || action === 'accept')
+            ? 'resp_accept_' + respId
+            : 'resp_reject_' + respId;
+
+          const stored = getStoredNotifications();
+          if (stored.find(n => n.id === notifId)) {
+            console.log('SKIP (already notified):', notifId);
+            return;
+          }
+
+          if (action === 'accepted' || action === 'accept') {
+            let text = `${companyName} has accepted ${candidateName} (${candidateRank})`;
+            if (vesselName && vesselName !== 'N/A') text += ` for vessel ${vesselName}`;
+            if (reqNo) text += ` • Requisition: ${reqNo}`;
+
+            addNotification({
+              id: notifId,
+              type: 'client_response',
+              title: 'Candidate Accepted by Client',
+              text: text,
+              icon: 'fa-check-circle',
+              color: 'green'
+            });
+          } else if (action === 'rejected' || action === 'reject') {
+            let text = `${companyName} has rejected ${candidateName} (${candidateRank})`;
+            if (rejectReason) text += ` • Reason: ${rejectReason}`;
+            if (reqNo) text += ` • Requisition: ${reqNo}`;
+
+            addNotification({
+              id: notifId,
+              type: 'client_response',
+              title: 'Candidate Rejected by Client',
+              text: text,
+              icon: 'fa-times-circle',
+              color: 'red'
+            });
+          }
+        }
+      });
+    }, (err) => {
+      console.error('Client response listener error:', err);
+    });
+
+  setTimeout(() => {
+    responseInitialLoad = false;
+    console.log('Client Response notifications LIVE.');
+  }, 3000);
+}
+
+// ============================================================
+// 🚢 NEW VESSEL LISTENER — Company mein naya ship add hone par
+// ============================================================
+let vesselListenerUnsub = null;
+let knownVesselKeys = new Set();
+let vesselInitialLoad = true;
+
+function getSeenVesselIds() {
+  return JSON.parse(localStorage.getItem('seenVesselIds_admin') || '[]');
+}
+function saveSeenVesselIds(ids) {
+  localStorage.setItem('seenVesselIds_admin', JSON.stringify(ids.slice(-500)));
+}
+
+function startVesselListener() {
+  if (vesselListenerUnsub) vesselListenerUnsub();
+  knownVesselKeys = new Set(getSeenVesselIds());
+
+  vesselListenerUnsub = db.collection('companies').onSnapshot((snap) => {
+    console.log('Companies snapshot. Total:', snap.size);
+
+    snap.docChanges().forEach(change => {
+      const companyId = change.doc.id;
+      const company = change.doc.data();
+      const companyName = company.companyName || 'Unknown Company';
+      const ships = company.ships || [];
+
+      if (vesselInitialLoad && change.type === 'added') {
+        ships.forEach((s, idx) => {
+          knownVesselKeys.add(`${companyId}_${s.imo || s.name || idx}`);
+        });
+        return;
+      }
+
+      if (change.type === 'modified') {
+        ships.forEach((s, idx) => {
+          const vesselKey = `${companyId}_${s.imo || s.name || idx}`;
+          if (knownVesselKeys.has(vesselKey)) return;
+          knownVesselKeys.add(vesselKey);
+
+          const saved = getSeenVesselIds();
+          if (!saved.includes(vesselKey)) {
+            saved.push(vesselKey);
+            saveSeenVesselIds(saved);
+          }
+
+          const notifId = 'vessel_' + vesselKey;
+          const stored = getStoredNotifications();
+          if (stored.find(n => n.id === notifId)) return;
+
+          const vesselName = s.name || 'Unnamed Vessel';
+          const imo = s.imo || 'N/A';
+
+          addNotification({
+            id: notifId,
+            type: 'vessel_added',
+            title: 'New Vessel Added',
+            text: `${companyName} has added a new vessel: ${vesselName}${imo !== 'N/A' ? ' (IMO ' + imo + ')' : ''}`,
+            icon: 'fa-ship',
+            color: 'purple'
+          });
+        });
+      }
+
+      if (change.type === 'added' && !vesselInitialLoad) {
+        ships.forEach((s, idx) => {
+          const vesselKey = `${companyId}_${s.imo || s.name || idx}`;
+          if (knownVesselKeys.has(vesselKey)) return;
+          knownVesselKeys.add(vesselKey);
+
+          const saved = getSeenVesselIds();
+          if (!saved.includes(vesselKey)) {
+            saved.push(vesselKey);
+            saveSeenVesselIds(saved);
+          }
+
+          const notifId = 'vessel_' + vesselKey;
+          const stored = getStoredNotifications();
+          if (stored.find(n => n.id === notifId)) return;
+
+          addNotification({
+            id: notifId,
+            type: 'vessel_added',
+            title: 'New Vessel Added',
+            text: `${companyName} has added a new vessel: ${s.name || 'Unnamed Vessel'}${s.imo ? ' (IMO ' + s.imo + ')' : ''}`,
+            icon: 'fa-ship',
+            color: 'purple'
+          });
+        });
+      }
+    });
+  }, (err) => {
+    console.error('Vessel listener error:', err);
+  });
+
+  setTimeout(() => {
+    vesselInitialLoad = false;
+    console.log('Vessel notifications LIVE.');
+  }, 3000);
+}
+
+// ============================================================
+// 🧑‍✈️ CREW ONBOARDED LISTENER — Crew onboard hone par
+// ============================================================
+let onboardNotifUnsub = null;
+let knownOnboardIds = new Set();
+let onboardInitialLoad = true;
+
+function getSeenOnboardIds() {
+  return JSON.parse(localStorage.getItem('seenOnboardIds_admin') || '[]');
+}
+function saveSeenOnboardIds(ids) {
+  localStorage.setItem('seenOnboardIds_admin', JSON.stringify(ids.slice(-500)));
+}
+
+function startOnboardNotificationListener() {
+  if (onboardNotifUnsub) onboardNotifUnsub();
+  knownOnboardIds = new Set(getSeenOnboardIds());
+
+  onboardNotifUnsub = db.collection('clientResponses').onSnapshot((snap) => {
+    console.log('Onboard snapshot. Total:', snap.size);
+
+    snap.docChanges().forEach(change => {
+      const respId = change.doc.id;
+      const data = change.doc.data();
+
+      const isNowOnboard = data.isOnboard === true
+        || data.vendorStatus === 'onboard'
+        || data.vendorAction === 'onboard'
+        || data.onboardStatus === 'active'
+        || data.onboardStatus === 'onboard';
+
+      if (onboardInitialLoad) {
+        if (isNowOnboard) knownOnboardIds.add(respId);
+        return;
+      }
+
+      if (isNowOnboard && !knownOnboardIds.has(respId)) {
+        knownOnboardIds.add(respId);
+
+        const saved = getSeenOnboardIds();
+        if (!saved.includes(respId)) {
+          saved.push(respId);
+          saveSeenOnboardIds(saved);
+        }
+
+        const notifId = 'onboard_' + respId;
+        const stored = getStoredNotifications();
+        if (stored.find(n => n.id === notifId)) return;
+
+        const candidateName = data.candidateName || data.userName || data.name || 'A crew member';
+        const candidateRank = data.candidateRank || data.rank || 'N/A';
+        const companyName = data.companyName || 'Client';
+        const vesselName = data.vesselName || data.targetVessel || data.vessel || 'N/A';
+        const goldId = data.userGoldId || data.candidateGoldId || data.goldId || '';
+
+        let text = `${candidateName} (${candidateRank}) has been marked as ONBOARD`;
+        if (vesselName !== 'N/A') text += ` on vessel ${vesselName}`;
+        if (companyName) text += ` • ${companyName}`;
+        if (goldId) text += ` • Gold ID: ${goldId}`;
+
+        addNotification({
+          id: notifId,
+          type: 'crew_onboarded',
+          title: 'Crew Member Onboarded',
+          text: text,
+          icon: 'fa-user-check',
+          color: 'green'
+        });
+      }
+    });
+  }, (err) => {
+    console.error('Onboard notification listener error:', err);
+  });
+
+  setTimeout(() => {
+    onboardInitialLoad = false;
+    console.log('Onboard notifications LIVE.');
+  }, 3000);
+}
+
+setTimeout(() => renderNotifications(), 300);
+
+// ============================================================
+// CLIENT PORTAL TRACKING — same status logic and progress stages
+// ============================================================
+let clientTrackingRecords = [];
+let clientTrackingLoaded = false;
+const ctDate = v => {
+  if (!v) return '';
+  try { const d = v.toDate ? v.toDate() : new Date(v); return isNaN(d.getTime()) ? '' : d.toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'}); } catch (_) { return ''; }
+};
+const ctTime = v => {
+  if (!v) return 0;
+  try { const d = v.toDate ? v.toDate() : new Date(v); return isNaN(d.getTime()) ? 0 : d.getTime(); } catch (_) { return 0; }
+};
+function ctIsOn(c) { return c.isOnboard===true || ['active','onboard'].includes(String(c.onboardStatus||'').toLowerCase()) || c.vendorStatus==='onboard' || c.vendorAction==='onboard'; }
+function ctIsInterview(c) { return !!(c.interviewDate||c.interviewScheduled===true||String(c.interviewStatus||'').toLowerCase()==='scheduled'||c.vendorStatus==='interview'||c.vendorAction==='interview'||c.onboardStatus==='interview'); }
+function ctComputeStatus(c) {
+  if (String(c.response||'').toLowerCase()==='rejected' || String(c.status||'').toLowerCase()==='rejected') return 'Rejected';
+  if (ctIsOn(c)) return 'Onboard';
+  if (c.readyDate||c.readyToOnboard===true||c.vendorStatus==='ready'||c.vendorAction==='ready'||c.onboardStatus==='ready') return 'Ready to Onboard';
+  if (c.ticketUploadedAt||c.ticketUrl||c.flightBookingId||(c.ticketDetails&&c.ticketDetails.flightNo)||c.flightStatus) return 'Ready to Onboard';
+  if (c.visaDocUploadedAt||c.visaScheduledDate||c.visaDocUrl||c.visaStatus||c.visaApproved===true) return 'Visa';
+  const medRows = Array.isArray(c.interviews) ? c.interviews : [];
+  const latestMed = [...medRows].reverse().find(i => i && (
+    i.medicalResult || i.medicalStatus || i.medicalResultLabel ||
+    i.certificateUrl || i.medicalCertificateUrl || i.medicalCertUrl ||
+    i.certificateUploadedAt || i.medicalCertificateUploadedAt ||
+    String(i.certificateStatus || '').toLowerCase() === 'uploaded' || i.medical
+  ));
+  if (c.medicalStatus||c.medicalResult||c.medicalDecisionAt||c.certificateUploadedAt||
+      c.medicalCertificateUploadedAt||c.certificateUrl||c.medicalCertificateUrl||
+      c.medicalCertUrl||latestMed) return 'Medical';
+  if (ctIsInterview(c)) return 'Interview Scheduled';
+  return String(c.response||'').toLowerCase()==='accepted' ? 'Accepted' : 'Pending';
+}
+function ctMedResult(raw) {
+  raw = raw || {};
+  const rows = Array.isArray(raw.interviews) ? raw.interviews : [];
+  // Match the client portal: latest medical interview first, then legacy/root fields.
+  const latest = [...rows].reverse().find(i => i && (
+    i.medicalResult || i.medicalStatus || i.medicalResultLabel ||
+    i.certificateUrl || i.medicalCertificateUrl || i.medicalCertUrl ||
+    i.certificateUploadedAt || i.medicalCertificateUploadedAt ||
+    String(i.certificateStatus || '').toLowerCase() === 'uploaded' || i.medical
+  )) || {};
+  const nested = latest.medical || raw.medical || {};
+  const norm = v => String(v || '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const vals = [
+    raw.medicalResult, raw.medicalStatus, raw.medicalResultLabel, raw.certificateStatus,
+    nested.medicalResult, nested.medicalStatus, nested.medicalResultLabel, nested.result, nested.status,
+    latest.medicalResult, latest.medicalStatus, latest.medicalResultLabel,
+    latest.result, latest.status, latest.certificateStatus
+  ].map(norm).filter(Boolean);
+  const hasMedicalData = !!(
+    vals.length || raw.medicalDecisionAt || raw.medicalUpdatedAt ||
+    raw.certificateUploadedAt || raw.medicalCertificateUploadedAt ||
+    raw.certificateUrl || raw.medicalCertificateUrl || raw.medicalCertUrl ||
+    nested.certificateUrl || nested.medicalCertificateUrl || nested.medicalCertUrl ||
+    nested.certificateUploadedAt || latest.certificateUrl ||
+    latest.medicalCertificateUrl || latest.medicalCertUrl ||
+    latest.certificateUploadedAt || latest.medicalCertificateUploadedAt
+  );
+  if (!hasMedicalData) return '';
+  if (vals.some(v => v.includes('unfit') || v.includes('not_fit') || v.includes('reject') || v.includes('fail'))) return 'unfit';
+  if (vals.some(v => v.includes('medication') || v === 'fit_medication' || v === 'fit_with_medication')) return 'medication';
+  return 'fit';
+}
+function ctTracker(x) {
+  const raw=x.raw||{};
+  if (x.status==='Rejected') return '<div class="ct-track-wrap"><div class="ct-track-step rejected"><div class="dot">✕</div><div class="lbl">Rejected</div></div></div>';
+  const steps=['Sent','Accepted','Interview','Medical','Visa','Flight','Ready','Onboard'];
+  const index={'Pending':0,'Accepted':1,'Interview Scheduled':2,'Medical':3,'Visa':4,'Flight':5,'Ready to Onboard':6,'Onboard':7}[x.status]||0;
+  const normAction = v => String(v || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+  const clientActionRaw = raw.clientAction || raw.clientResponse || raw.response || raw.action || raw.decision || raw.clientDecision || raw.clientStatus || '';
+  const clientActionValue = normAction(clientActionRaw);
+  const clientAction = /^(accept|accepted|approve|approved)$/.test(clientActionValue) ? 'accepted'
+    : /^(reject|rejected|decline|declined)$/.test(clientActionValue) ? 'rejected'
+    : /(resched|reschedule|rescheduled|reschedule_requested)/.test(clientActionValue) ? 'rescheduled' : '';
+  // Only the Client's recorded interviewResult may change this stage; candidate response/confirmation must not imply client acceptance.
+  const interviewRaw = raw.interviewResult || '';
+  const interviewValue = normAction(interviewRaw);
+  const interview = /^(accept|accepted|approve|approved|confirmed)$/.test(interviewValue) ? 'accepted'
+    : /^(reject|rejected|decline|declined)$/.test(interviewValue) ? 'rejected'
+    : /(resched|reschedule|rescheduled)/.test(interviewValue) ? 'rescheduled' : '';
+  const medResult=ctMedResult(raw);
+  const va=String(raw.vendorAction||raw.visaStatus||'').toLowerCase();
+  let visa=raw.visaScheduledDate||va==='accept'||va==='accepted'||raw.visaDocUrl||raw.visaDocUploadedAt||raw.visaApproved===true?'done':(va==='reject'||va==='rejected'?'rejected':'');
+  const isDone=v=>['completed','complete','approved','verified','active','done','submitted','issued','received'].includes(v);
+  return '<div class="ct-track-wrap">'+steps.map((name,i)=>{
+    let cls='',icon='○',chip='';let done=index>i,active=index===i;
+    if(name==='Accepted'){
+      // Client decision must be explicit: never infer acceptance just because a later stage exists.
+      const decision = clientAction;
+      if(decision==='accepted'){cls='done';icon='✔';chip='<span class="ct-result g">Accepted</span>';done=true;active=false;}
+      else if(decision==='rejected'){cls='rejected';icon='✕';chip='<span class="ct-result r">Rejected</span>';done=false;active=false;}
+      else if(decision==='rescheduled'){cls='med-orange';icon='↻';chip='<span class="ct-result o">Rescheduled</span>';done=false;active=false;}
+      else {cls='med-blue';icon='●';chip='<span class="ct-result b">Action Pending</span>';done=false;active=false;}
+    } else if(name==='Interview'){
+      if(interview==='rejected'){cls='rejected';icon='✕';chip='<span class="ct-result r">Rejected</span>';done=false;active=false;}
+      else if(interview==='rescheduled'){cls='med-orange';icon='↻';chip='<span class="ct-result o">Rescheduled</span>';done=false;active=false;}
+      else if(interview==='accepted'){cls='done';icon='✔';chip='<span class="ct-result g">Accepted</span>';done=true;active=false;}
+      else {cls='med-blue';icon='●';chip='<span class="ct-result b">Action Pending</span>';done=false;active=false;}
+    } else if(name==='Medical'){
+      if(medResult==='fit'){cls='med-green';icon='✔';chip='<span class="ct-result g">Medical: Fit for Service</span>';}
+      else if(medResult==='medication'){cls='med-orange';icon='✔';chip='<span class="ct-result o">Fit w/ Medication</span>';}
+      else if(medResult==='unfit'){cls='med-red';icon='✕';chip='<span class="ct-result r">Rejected</span>';}
+      else {done=false;active=index===i;}
+    } else if(name==='Visa'){
+      if(visa==='done'){cls='visa-green';icon='✔';chip='<span class="ct-result g">Visa Completed</span>';}
+      else if(visa==='rejected'){cls='visa-red';icon='✕';chip='<span class="ct-result r">Rejected</span>';}
+      else {done=false;active=index===i;}
+    } else {
+      if(name==='Flight' && (raw.ticketUploadedAt||raw.ticketUrl||raw.flightBookingId||(raw.ticketDetails&&raw.ticketDetails.flightNo))){done=true;active=false;}
+      if(name==='Onboard' && ctIsOn(raw)){done=true;active=false;}
+      if((interview==='rejected'&&i>2)||(medResult==='unfit'&&i>3)){done=false;active=false;}
+      cls=cls||(done?'done':active?'active':'');icon=icon||(done?'✔':active?'●':'○');
+      if(!cls)icon=done?'✔':active?'●':'○';
+    }
+    if(cls==='')cls=done?'done':active?'active':'';
+    if(icon==='○'&&(done||active))icon=done?'✔':'●';
+    const label=name==='Interview'?'Interview':name;
+    return '<div class="ct-track-step '+cls+'"><div class="ct-track-line"></div><div class="dot">'+icon+'</div><div class="lbl">'+label+'</div>'+chip+(name==='Onboard'&&done&&raw.onboardDate?'<div class="lbl">'+ctDate(raw.onboardDate)+'</div>':'')+'</div>';
+  }).join('')+'</div>';
+}
+async function loadClientTrackingData() {
+  const body=document.getElementById('clientTrackingBody');
+  if(body)body.innerHTML='<tr><td colspan="6" class="table-empty">Loading client tracking…</td></tr>';
+  try {
+    const [sentSnap,responseSnap]=await Promise.all([db.collection('sentToClient').get(),db.collection('clientResponses').get()]);
+    const records=new Map();
+    sentSnap.forEach(doc=>{const d=doc.data()||{};records.set(doc.id,{...d,id:doc.id,_source:'sent'});});
+    responseSnap.forEach(doc=>{const d=doc.data()||{};const key=d.candidateId||doc.id;const previous=records.get(key)||{};records.set(key,{...previous,...d,id:key,_responseDocId:doc.id,_source:'response'});});
+    clientTrackingRecords=Array.from(records.values()).map(c=>{
+      const od=c.originalData||{};
+      const response=String(c.response||c.action||'').toLowerCase();
+      const raw={...od,...c};
+      const status=ctComputeStatus(raw);
+      return {id:c.id,name:c.candidateName||c.userName||od.userName||c.userGoldId||od.userGoldId||'Unknown',goldId:c.userGoldId||od.userGoldId||'',email:c.candidateEmail||c.userEmail||od.userEmail||'',rank:c.candidateRank||c.rank||od.rank||'N/A',vessel:c.vesselName||c.targetVessel||od.targetVessel||od.vesselName||'N/A',req:c.targetReqNo||c.reqNo||c.requisitionNo||od.targetReqNo||od.reqNo||od.requisitionNo||'',status,at:c.respondedAt||c.responseDate||c.sentAt||od.sentAt,raw};
+    }).sort((a,b)=>ctTime(b.at)-ctTime(a.at));
+    clientTrackingLoaded=true;
+    const badge=document.getElementById('navTrackingBadge');if(badge)badge.textContent=clientTrackingRecords.length;
+    renderClientTracking();
+  } catch(e) {
+    console.error('Client tracking load failed:',e);
+    if(body)body.innerHTML='<tr><td colspan="6" class="table-empty" style="color:#b22234">Unable to load tracking: '+escapeHtml(e.message)+'</td></tr>';
+  }
+}
+let clientTrackingListenerUnsubs = [];
+function startClientTrackingListeners() {
+  clientTrackingListenerUnsubs.forEach(unsub => { try { unsub(); } catch (_) {} });
+  clientTrackingListenerUnsubs = [
+    db.collection('sentToClient').onSnapshot(() => loadClientTrackingData(), err => console.error('sentToClient tracking listener:', err)),
+    db.collection('clientResponses').onSnapshot(() => loadClientTrackingData(), err => console.error('clientResponses tracking listener:', err))
+  ];
+}
+function renderClientTracking() { renderPipeline(); }
+
+// ============================================================
+// MAIN TAB SWITCHING (only the Candidates tab remains)
+// ============================================================
+function switchMainTab(tab) {
+  document.querySelectorAll('.main-nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === 'verification'));
+  document.querySelectorAll('.shell > .view').forEach(v => v.classList.remove('active'));
+  document.getElementById('view-verification')?.classList.add('active');
+  loadVerificationData();
+}
+
+/* ================================================================
+   VERIFICATION PANEL
+   ================================================================ */
+let allVerificationData = [];
+let currentModalUserId = null;
+let currentModalUserData = null;
+let currentFilter = 'all';
+let currentRankFilter = 'all';
+let allRanksList = [];
+
+async function loadVerificationData() {
+  const tbody = document.getElementById('verificationTableBody');
+  tbody.innerHTML = `<tr><td colspan="7" class="table-empty"><i class="fas fa-spinner fa-spin"></i>Loading…</td></tr>`;
+
+  try {
+    const snapshot = await db.collection('users').get();
+    allVerificationData = [];
+
+    snapshot.forEach(doc => {
+      const data = doc.data();
+      const userId = doc.id;
+
+      const submitted = isUserSubmitted(data);
+      let status = submitted ? 'submitted' : 'draft';
+      if (data.goldId || data.applicationStatus === 'approved' || data.applicationStatus === 'verified') status = 'verified';
+      else if (data.applicationStatus === 'rejected' || data.applicationStatus === 'reject') status = 'rejected';
+
+      let vessel = data.vesselName || data.shipName || data.assignedVessel || data.currentVessel || data.vessel || 'N/A';
+      if (!vessel || vessel === '') vessel = 'N/A';
+
+      const fullName = `${data.firstName || ''} ${data.surname || ''}`.trim();
+      if (fullName || data.email) {
+        allVerificationData.push({
+          id: userId,
+          goldId: data.goldId || 'N/A',
+          name: fullName || 'Unknown',
+          email: data.email || 'N/A',
+          rank: data.currentRank || data.selectedRank || 'N/A',
+          vessel: vessel,
+          status: status,
+          raw: data,
+          submitted, submittedAt: (data.declaration && data.declaration.submittedAt) || data.submissionDate || '', registeredAt: data.createdAt || ''
+        });
+      }
+    });
+
+
+    const rankSet = new Set();
+    allVerificationData.forEach(item => {
+      if (item.rank && item.rank !== 'N/A') rankSet.add(item.rank);
+    });
+    allRanksList = Array.from(rankSet).sort();
+
+    buildRankDropdown();
+    updateBadgeCounts(allVerificationData);
+    applyVerificationFilters();
+    updateVerificationStats(allVerificationData);
+
+    const pendingCount = allVerificationData.filter(d => d.status === 'submitted').length;
+    document.getElementById('navVerBadge').textContent = pendingCount;
+
+  } catch (err) {
+    console.error(err);
+    tbody.innerHTML = `<tr><td colspan="7" class="table-empty" style="color:#b91c1c;"><i class="fas fa-exclamation-triangle"></i>Error loading data: ${err.message}</td></tr>`;
+  }
+}
+
+function buildRankDropdown() {
+  const select = document.getElementById('rankFilterSelect');
+  if (!select) return;
+
+  let baseData = allVerificationData;
+  if (currentFilter !== 'all') {
+    baseData = baseData.filter(d => d.status === currentFilter);
+  }
+
+  const rankCounts = {};
+  baseData.forEach(item => {
+    if (item.rank && item.rank !== 'N/A') {
+      rankCounts[item.rank] = (rankCounts[item.rank] || 0) + 1;
+    }
+  });
+  const ranks = Object.keys(rankCounts).sort();
+
+  if (currentRankFilter !== 'all' && !ranks.includes(currentRankFilter)) {
+    currentRankFilter = 'all';
+  }
+
+  let html = `<option value="all">All Ranks (${baseData.length})</option>`;
+  ranks.forEach(rank => {
+    html += `<option value="${escapeHtml(rank)}">${escapeHtml(rank)} (${rankCounts[rank]})</option>`;
+  });
+  select.innerHTML = html;
+  select.value = currentRankFilter;
+
+  updateRankSelectedPill();
+}
+
+function updateRankSelectedPill() {
+  const pillWrap = document.getElementById('rankSelectedPill');
+  if (!pillWrap) return;
+  if (currentRankFilter !== 'all') {
+    pillWrap.innerHTML = `
+      <span class="rank-selected-pill">
+        <i class="fas fa-tag"></i> ${escapeHtml(currentRankFilter)}
+        <button class="clear-x" onclick="clearRankFilter()" title="Clear rank filter">✕</button>
+      </span>`;
+  } else {
+    pillWrap.innerHTML = '';
+  }
+}
+
+function onRankDropdownChange(value) {
+  currentRankFilter = value;
+  updateRankSelectedPill();
+  applyVerificationFilters();
+}
+
+function clearRankFilter() {
+  currentRankFilter = 'all';
+  document.getElementById('rankFilterSelect').value = 'all';
+  updateRankSelectedPill();
+  applyVerificationFilters();
+}
+
+function updateBadgeCounts(data) {
+  const c = k => data.filter(d => d.status === k).length;
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('badgeAll', data.length); set('badgeSubmitted', c('submitted')); set('badgeDraft', c('draft'));
+  set('badgeVerified', c('verified')); set('badgeRejected', c('rejected'));
+}
+
+/* ================================================================
+   MERGED PIPELINE  (Verification + Gold ID + Client Tracking)
+   ================================================================ */
+const pExpanded = new Set();
+
+/* A form counts as submitted only after the Declaration step is completed */
+function isUserSubmitted(u) {
+  u = u || {};
+  return !!((u.declaration && u.declaration.submittedAt) || u.applicationSubmitted === true ||
+            String(u.applicationStatus || '').toLowerCase() === 'submitted');
+}
+function realGold(g) { g = String(g == null ? '' : g).trim(); return g && g.toUpperCase() !== 'N/A' ? g : ''; }
+
+/* Gold ID that belongs to this person (current, held after a rejection, or found in client records) */
+function knownGoldId(raw, userId) {
+  raw = raw || {};
+  const direct = realGold(raw.goldId) || realGold(raw.reservedGoldId) || realGold(raw.previousGoldId);
+  if (direct) return direct;
+  const email = String(raw.email || '').toLowerCase();
+  const t = clientTrackingRecords.find(x => realGold(x.goldId) && (
+    (userId && (x.id === userId || (x.raw && x.raw.userId === userId))) ||
+    (email && String(x.email || '').toLowerCase() === email)));
+  return t ? realGold(t.goldId) : '';
+}
+
+function pFmt(v) {
+  const ms = ctTime(v);
+  if (!ms) return null;
+  const d = new Date(ms);
+  return {
+    ms,
+    d: d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+    t: d.toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase()
+  };
+}
+function pDateCell(v) {
+  const f = pFmt(v);
+  return f ? `<div class="dt-main">${f.d}</div><div class="dt-sub">${f.t}</div>` : '';
+}
+function pInitials(name) {
+  const p = String(name || '?').trim().split(/\s+/).filter(Boolean);
+  return ((p[0] || '?')[0] + (p.length > 1 ? p[p.length - 1][0] : '')).toUpperCase();
+}
+function pStageIdx(st) {
+  const m = {'Pending':0,'Accepted':1,'Interview Scheduled':2,'Medical':3,'Visa':4,'Flight':5,'Ready to Onboard':6,'Onboard':7};
+  return m[st] ?? 0;
+}
+
+function buildPipelineRows() {
+  const users = allVerificationData;
+  const byId = new Map(), byGold = new Map(), byEmail = new Map();
+  users.forEach(u => {
+    byId.set(u.id, u);
+    if (realGold(u.goldId)) byGold.set(realGold(u.goldId), u);
+    if (u.email && u.email !== 'N/A') byEmail.set(String(u.email).toLowerCase(), u);
+  });
+
+  const rows = new Map();
+  users.forEach(u => rows.set('u:' + u.id, { key: 'u:' + u.id, user: u, tracks: [] }));
+  clientTrackingRecords.forEach(t => {
+    const g = realGold(t.goldId);
+    const u = byId.get(t.id)
+           || (t.raw && t.raw.userId && byId.get(t.raw.userId))
+           || (g && byGold.get(g))
+           || (t.email && byEmail.get(String(t.email).toLowerCase()));
+    const key = u ? 'u:' + u.id : 't:' + t.id;
+    if (!rows.has(key)) rows.set(key, { key, user: null, tracks: [] });
+    rows.get(key).tracks.push(t);
+  });
+
+  return Array.from(rows.values()).map(r => {
+    r.tracks.sort((a, b) => ctTime(b.at) - ctTime(a.at));
+    const u = r.user, t = r.tracks[0] || null, raw = u ? (u.raw || {}) : {};
+    const goldId = u ? realGold(u.goldId) : realGold(t && t.goldId);
+    const vStatus = u ? u.status : (goldId ? 'verified' : 'unknown');
+    const held = (u && !goldId && vStatus === 'rejected') ? knownGoldId(raw, u.id) : '';
+    const appliedAt = u && u.submitted ? u.submittedAt : '';
+    const registeredAt = u ? u.registeredAt : '';
+    const goldAt = goldId && u ? (raw.approvedAt || '') : '';
+    const rejectedAt = vStatus === 'rejected' ? (raw.rejectedAt || raw.statusUpdatedAt || '') : '';
+    const last = Math.max(0, ...[appliedAt, registeredAt, goldAt, rejectedAt, raw.statusUpdatedAt, t && t.at].map(ctTime));
+    return {
+      key: r.key, hasUser: !!u, id: u ? u.id : (t ? t.id : ''),
+      name: u ? u.name : (t ? t.name : 'Unknown'),
+      email: u ? (u.email !== 'N/A' ? u.email : '') : (t ? t.email : ''),
+      rank: u ? u.rank : (t ? t.rank : ''),
+      vessel: u ? u.vessel : (t ? t.vessel : ''),
+      goldId, held, appliedAt, registeredAt, goldAt, rejectedAt, vStatus,
+      tracks: r.tracks, t, last
+    };
+  }).sort((a, b) => b.last - a.last || String(a.name).localeCompare(String(b.name)));
+}
+
+function pApplicationCell(r) {
+  if (r.appliedAt) return pDateCell(r.appliedAt);
+  if (r.hasUser) {
+    const f = pFmt(r.registeredAt);
+    return '<span class="muted">Not submitted</span>' + (f ? `<div class="dt-sub">Registered ${f.d}</div>` : '');
+  }
+  return '';
+}
+
+function pVerifyCell(r) {
+  if (r.vStatus === 'verified') return '<span class="status-badge verified">Verified</span>';
+  if (r.vStatus === 'rejected') {
+    const f = pFmt(r.rejectedAt);
+    return '<span class="status-badge rejected">Rejected</span>' + (f ? `<div class="dt-sub">${f.d}</div>` : '');
+  }
+  if (r.vStatus === 'submitted') return '<span class="status-badge submitted">Submitted</span>';
+  if (r.vStatus === 'draft') return '<span class="status-badge draft">Not submitted</span>';
+  return '';
+}
+
+function pGoldCell(r) {
+  if (r.goldId) {
+    return `<span class="gold-chip">${escapeHtml(r.goldId)}</span>`;
+  }
+  if (r.held) return `<span class="gold-chip held" title="The same Gold ID is restored if the application is accepted again">${escapeHtml(r.held)}</span><div class="dt-sub">Held for re-accept</div>`;
+  if (r.vStatus === 'submitted') return '<span class="muted">Awaiting approval</span>';
+  return '';
+}
+
+function pProgressCell(r) {
+  const t = r.t;
+  if (!t) return r.vStatus === 'verified' ? '<span class="muted">Not sent</span>' : '';
+  const more = r.tracks.length > 1 ? `<span class="more-chip">+${r.tracks.length - 1} more</span>` : '';
+  if (t.status === 'Rejected') return `<span class="status-badge rejected">Rejected</span>${more}`;
+  const idx = pStageIdx(t.status);
+  let seg = '';
+  const mr = ctMedResult(t.raw);
+  const mrCls = {fit:'mg', medication:'mo', unfit:'mr'}[mr] || '';
+  for (let i = 0; i < 8; i++) seg += `<i class="${i === 3 && mrCls ? mrCls : i < idx ? 'done' : i === idx ? 'cur' : ''}"></i>`;
+  const stageLine = t.status === 'Onboard' ? '' : `<div class="stage-line"><span class="stage-name">${escapeHtml(t.status)}</span><span class="stage-count">${idx + 1}/8</span>${more}</div>`;
+  return `${stageLine}<div class="seg-bar ${t.status === 'Onboard' ? 'complete' : ''}">${seg}</div>`;
+}
+
+function pDetailRow(r) {
+  const items = r.tracks.map(t => {
+    const f = pFmt(t.at);
+    return `<div class="trk-item">
+      <div class="trk-head"><strong>${escapeHtml(t.req ? 'Req ' + t.req : 'Requisition')}</strong>
+        <span>${escapeHtml([t.rank, t.vessel].filter(x => x && x !== 'N/A').join(' · '))}</span>
+        ${f ? `<span class="trk-date">${f.d}, ${f.t}</span>` : ''}</div>
+      <div class="trk-scroll">${ctTracker(t)}</div></div>`;
+  }).join('');
+  return `<tr class="p-detail"><td colspan="7">
+    ${r.hasUser ? `<div class="detail-meta"><span>User ID</span> <code>${escapeHtml(r.id)}</code></div>` : ''}
+    ${items}</td></tr>`;
+}
+
+function togglePipelineRow(key) {
+  if (pExpanded.has(key)) pExpanded.delete(key); else pExpanded.add(key);
+  renderPipeline();
+}
+
+function renderPipeline() {
+  const body = document.getElementById('verificationTableBody');
+  if (!body) return;
+  const all = buildPipelineRows();
+  const q = (document.getElementById('verSearchInput')?.value || '').toLowerCase().trim();
+  const stage = document.getElementById('pStageFilter')?.value || '';
+
+  const rows = all.filter(r => {
+    if (currentFilter !== 'all' && r.vStatus !== currentFilter) return false;
+    if (currentRankFilter !== 'all' && r.rank !== currentRankFilter) return false;
+    if (stage === '__none__' && r.t) return false;
+    if (stage && stage !== '__none__' && !(r.t && r.t.status === stage)) return false;
+    if (q) {
+      const hay = [r.name, r.email, r.rank, r.vessel, r.goldId, r.held, r.id, ...r.tracks.map(x => x.req)].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const wc = document.getElementById('pipeWithClient');
+  if (wc) wc.textContent = all.filter(r => r.t).length;
+  const info = document.getElementById('pipelineInfo');
+  if (info) info.textContent = `Showing ${rows.length} of ${all.length} candidates · newest activity first`;
+
+  if (!rows.length) {
+    body.innerHTML = '<tr><td colspan="7" class="table-empty"><i class="fas fa-inbox"></i>No candidates found</td></tr>';
+    return;
+  }
+
+  body.innerHTML = rows.map(r => {
+    const open = pExpanded.has(r.key) && r.tracks.length;
+    const rank = r.rank && r.rank !== 'N/A' ? escapeHtml(r.rank) : '';
+    const vessel = r.vessel && r.vessel !== 'N/A' ? escapeHtml(r.vessel) : '';
+    return `<tr class="p-row ${open ? 'open' : ''}">
+      <td><div class="cand"><div class="avatar">${escapeHtml(pInitials(r.name))}</div>
+        <div class="cand-txt"><div class="cand-name">${escapeHtml(r.name)}</div>
+        <div class="cand-sub">${escapeHtml(r.email)}</div></div></div></td>
+      <td><div class="dt-main">${rank}</div><div class="dt-sub">${vessel}</div></td>
+      <td>${pApplicationCell(r)}</td>
+      <td>${pGoldCell(r)}</td>
+      <td>${pVerifyCell(r)}</td>
+      <td class="td-prog">${pProgressCell(r)}</td>
+      <td class="td-act">
+        ${r.hasUser ? `<button class="view-btn" onclick="openUserDetails('${escapeHtml(r.id)}')">View</button>` : ''}
+        ${r.tracks.length ? `<button class="exp-btn ${open ? 'on' : ''}" data-key="${escapeHtml(r.key)}" onclick="togglePipelineRow(this.dataset.key)" title="Show client tracking"><i class="fas fa-chevron-down"></i></button>` : ''}
+      </td></tr>` + (open ? pDetailRow(r) : '');
+  }).join('');
+}
+
+function applyVerificationFilters() { renderPipeline(); }
+
+/* ================================================================
+   SEND TO CLIENT  (company -> vessel -> requisition)
+   ================================================================ */
+let sendCtx = null;
+const scNorm = v => String(v || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const SC_CLOSED = ['closed', 'cancelled', 'canceled', 'completed', 'fulfilled'];
+
+async function scLoadCompanies() {
+  const snap = await db.collection('companies').get();
+  const list = [];
+  snap.forEach(d => {
+    const c = d.data() || {};
+    list.push({ id: d.id, name: c.companyName || c.name || 'Unnamed', ships: Array.isArray(c.ships) ? c.ships : [] });
+  });
+  return list.sort((a, b) => a.name.localeCompare(b.name));
+}
+async function scLoadRequisitions() {
+  for (const col of ['requisitions', 'crewRequisitions', 'crewRequests']) {
+    try {
+      const snap = await db.collection(col).get();
+      if (snap.empty) continue;
+      const list = [];
+      snap.forEach(d => {
+        const r = d.data() || {};
+        list.push({
+          id: d.id,
+          no: r.reqNo || r.requisitionNo || r.requisitionNumber || r.reqNumber || d.id,
+          companyId: r.companyId || '',
+          company: r.companyName || r.company || r.clientName || '',
+          vessel: r.vesselName || r.vessel || r.shipName || r.targetVessel || '',
+          rank: r.rank || r.designation || r.position || '',
+          count: r.noOfCrew || r.numberOfCrew || r.count || r.vacancies || '',
+          status: String(r.status || '').toLowerCase()
+        });
+      });
+      return list;
+    } catch (e) { console.warn('Requisition source failed:', col, e); }
+  }
+  return [];
+}
+
+async function openSendDialog(key) {
+  const row = buildPipelineRows().find(r => r.key === key);
+  if (!row || !row.hasUser || !row.goldId) return showToast('Only candidates with an approved Gold ID can be sent.', 'error');
+  const item = allVerificationData.find(u => u.id === row.id);
+  sendCtx = { row, item, companies: [], reqs: [] };
+  document.getElementById('scCand').textContent = `${row.name} · Gold ID ${row.goldId}${row.rank ? ' · ' + row.rank : ''}`;
+  document.getElementById('scCompany').innerHTML = '<option value="">Loading…</option>';
+  ['scVessel', 'scReq'].forEach(id => { const el = document.getElementById(id); el.innerHTML = '<option value="">—</option>'; el.disabled = true; });
+  document.getElementById('scReqManual').style.display = 'none';
+  document.getElementById('scReqManual').value = '';
+  document.getElementById('scNote').textContent = '';
+  document.getElementById('sendClientOverlay').classList.add('on');
+  try {
+    const [companies, reqs] = await Promise.all([scLoadCompanies(), scLoadRequisitions()]);
+    sendCtx.companies = companies; sendCtx.reqs = reqs;
+    document.getElementById('scCompany').innerHTML = '<option value="">Select company</option>' +
+      companies.map(c => `<option value="${escapeHtml(c.id)}">${escapeHtml(c.name)}</option>`).join('');
+    document.getElementById('scVessel').innerHTML = '<option value="">Select vessel</option>';
+    document.getElementById('scReq').innerHTML = '<option value="">Select requisition</option>';
+  } catch (e) {
+    document.getElementById('scNote').textContent = 'Unable to load companies: ' + e.message;
+  }
+}
+function closeSendDialog() { document.getElementById('sendClientOverlay').classList.remove('on'); sendCtx = null; }
+
+function scCompany() { return sendCtx && sendCtx.companies.find(c => c.id === document.getElementById('scCompany').value); }
+function scShipName(s) { return s.name || s.vesselName || s.shipName || ''; }
+
+function onScCompany() {
+  const c = scCompany();
+  const vs = document.getElementById('scVessel'), rs = document.getElementById('scReq');
+  rs.innerHTML = '<option value="">Select requisition</option>'; rs.disabled = true;
+  document.getElementById('scReqManual').style.display = 'none';
+  document.getElementById('scNote').textContent = '';
+  if (!c) { vs.innerHTML = '<option value="">Select vessel</option>'; vs.disabled = true; return; }
+  const ships = c.ships.map(scShipName).filter(Boolean);
+  vs.innerHTML = '<option value="">Select vessel</option>' + ships.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join('');
+  vs.disabled = !ships.length;
+  if (!ships.length) document.getElementById('scNote').textContent = 'This company has no vessels added yet.';
+}
+
+function onScVessel() {
+  const c = scCompany(), vessel = document.getElementById('scVessel').value;
+  const rs = document.getElementById('scReq'), manual = document.getElementById('scReqManual');
+  const note = document.getElementById('scNote');
+  note.textContent = '';
+  if (!c || !vessel) { rs.innerHTML = '<option value="">Select requisition</option>'; rs.disabled = true; manual.style.display = 'none'; return; }
+  const list = sendCtx.reqs.filter(r =>
+    (r.companyId ? r.companyId === c.id : scNorm(r.company) === scNorm(c.name)) &&
+    scNorm(r.vessel) === scNorm(vessel) && !SC_CLOSED.includes(r.status));
+  const rank = scNorm(sendCtx.row.rank);
+  list.sort((a, b) => (scNorm(b.rank) === rank) - (scNorm(a.rank) === rank));
+  if (list.length) {
+    rs.innerHTML = '<option value="">Select requisition</option>' + list.map(r =>
+      `<option value="${escapeHtml(r.id)}">${escapeHtml(String(r.no))}${r.rank ? ' · ' + escapeHtml(r.rank) : ''}${r.count ? ' × ' + escapeHtml(String(r.count)) : ''}</option>`).join('');
+    rs.disabled = false; rs.style.display = ''; manual.style.display = 'none';
+  } else {
+    rs.style.display = 'none'; manual.style.display = ''; manual.focus();
+    note.textContent = 'No open requisition found for this vessel. Enter the requisition number manually.';
+  }
+}
+
+function pSlimDoc(obj) {
+  const copy = { ...obj };
+  let size = 0;
+  try { size = JSON.stringify(copy).length; } catch (_) { size = 0; }
+  if (size <= 900000) return copy;
+  const big = Object.entries(copy).filter(([, v]) => typeof v === 'string').sort((a, b) => b[1].length - a[1].length);
+  for (const [k, v] of big) { if (size <= 900000) break; delete copy[k]; size -= v.length; }
+  return copy;
+}
+
+/* Client ko sirf ye fields dikhenge. Zaroorat ke hisaab se edit karo */
+const CLIENT_SAFE_FIELDS = [
+  'goldId','fullName','firstName','surname','currentRank','nationality','dob',
+  'availabilityDate','isFresher','experience','offshore',
+  'education','stcwCertificates',
+  'profilePhoto','photoUrl','cvUrl'
+];
+function buildClientProfile(raw) {
+  const out = {};
+  CLIENT_SAFE_FIELDS.forEach(k => {
+    if (raw && raw[k] !== undefined && raw[k] !== null && raw[k] !== '') out[k] = raw[k];
+  });
+  return out;
+}
+
+async function confirmSendToClient() {
+  if (!sendCtx) return;
+  const c = scCompany(), vessel = document.getElementById('scVessel').value;
+  const manual = document.getElementById('scReqManual');
+  const reqSel = document.getElementById('scReq').value;
+  const reqObj = sendCtx.reqs.find(r => r.id === reqSel);
+  const reqNo = manual.style.display !== 'none' ? manual.value.trim() : (reqObj ? String(reqObj.no) : '');
+  if (!c) return showToast('Select a company.', 'error');
+  if (!vessel) return showToast('Select a vessel.', 'error');
+  if (!reqNo) return showToast('Select a requisition.', 'error');
+
+  const { row, item } = sendCtx;
+  const dup = clientTrackingRecords.find(t =>
+    (t.id === row.id || (t.raw && t.raw.userId === row.id) || realGold(t.goldId) === row.goldId) &&
+    scNorm(t.req) === scNorm(reqNo) && scNorm(t.raw && (t.raw.companyName || t.raw.company)) === scNorm(c.name));
+  if (dup) return showToast('This candidate was already sent against this requisition.', 'error', 5000);
+
+  const btn = document.getElementById('scSendBtn');
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const raw = (item && item.raw) || {};
+    const docId = [row.id, c.id, scNorm(reqNo) || 'noreq'].join('__').replace(/\//g, '_');
+    const sentAt = firebase.firestore.Timestamp.now();
+    const ship = c.ships.find(s => scShipName(s) === vessel) || {};
+    const base = {
+      userId: row.id, userName: row.name, userEmail: row.email, userGoldId: row.goldId,
+      rank: row.rank, companyId: c.id, companyName: c.name, vesselName: vessel, targetVessel: vessel,
+      targetReqNo: reqNo, reqNo, sentAt
+    };
+    const payload = {
+      candidateId: docId, userId: row.id,
+      candidateName: row.name, userName: row.name,
+      candidateEmail: row.email, userEmail: row.email,
+      candidateRank: row.rank, rank: row.rank,
+      userGoldId: row.goldId, candidateGoldId: row.goldId,
+      companyId: c.id, companyName: c.name, company: c.name,
+      targetCompanyId: c.id, targetCompanyName: c.name,
+      vesselName: vessel, targetVessel: vessel,
+      targetReqNo: reqNo, reqNo, requisitionNo: reqNo,
+      sentAt, sentBy: 'admin', status: 'sent',
+      originalData: { ...base },
+      profile: buildClientProfile(raw)
+    };
+    if (ship.imo) payload.vesselImo = ship.imo;
+    if (reqObj) payload.requisitionId = reqObj.id;
+    await db.collection('sentToClient').doc(docId).set(payload, { merge: true });
+    showToast(`${row.name} sent to ${c.name} · ${vessel} · ${reqNo}`, 'success', 4500);
+    closeSendDialog();
+  } catch (e) {
+    console.error(e);
+    showToast('Send failed: ' + e.message, 'error', 6000);
+    btn.disabled = false; btn.innerHTML = '<i class="fas fa-paper-plane"></i> Send to Client';
+  }
+}
+
+
+function refreshPipeline() { loadVerificationData(); loadClientTrackingData(); }
+
+function updateVerificationStats(data) {
+  const c = k => data.filter(d => d.status === k).length;
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  set('verTotal', data.length); set('verDraft', c('draft')); set('verSubmitted', c('submitted'));
+  set('verVerified', c('verified')); set('verRejected', c('rejected'));
+}
+
+function setFilter(filter) {
+  currentFilter = filter;
+  currentRankFilter = 'all';
+  document.querySelectorAll('#view-verification .pill-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.getAttribute('data-filter') === filter);
+  });
+  buildRankDropdown();
+  applyVerificationFilters();
+}
+
+async function getNextSerialNumber() {
+  const counterRef = db.collection('counters').doc('globalGoldIdCounter');
+  try {
+    return await db.runTransaction(async (transaction) => {
+      const counterDoc = await transaction.get(counterRef);
+      let current = 0;
+      if (counterDoc.exists) current = counterDoc.data().globalCounter || 0;
+      const next = current + 1;
+      transaction.set(counterRef, { globalCounter: next }, { merge: true });
+      return next;
+    });
+  } catch (error) {
+    console.error("Transaction failed, using fallback:", error);
+    return Math.floor(Date.now() / 1000) % 100000;
+  }
+}
+
+function isValidPhotoUrl(url) {
+  if (!url) return false;
+  return url.startsWith('http') || url.startsWith('https') || url.startsWith('data:image');
+}
+
+/* ===== Review: Passport / Visa / Bank details helpers (added) ===== */
+const RV_SKIP_KEYS = new Set(['uploaded','uploadedAt','storagePath','fileSize','size','contentType','mimeType','fullPath']);
+const rvDocRegistry = [];
+function rvPretty(k) {
+  return String(k).replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim().replace(/^./, c => c.toUpperCase());
+}
+function rvIsUrl(v) { return typeof v === 'string' && /^(https?:\/\/|data:)/i.test(v); }
+function rvIsStoragePath(v) { return typeof v === 'string' && !rvIsUrl(v) && /^[\w\-. ]+\/.+\.(pdf|jpe?g|png|gif|webp|docx?)$/i.test(v); }
+function rvDateVal(v) {
+  if (v === null || v === undefined || v === '') return '';
+  if (typeof v === 'object' && typeof v.toDate === 'function') { try { return v.toDate().toLocaleDateString(); } catch (_) { return ''; } }
+  if (typeof v === 'object' && v.seconds) { try { return new Date(v.seconds * 1000).toLocaleDateString(); } catch (_) { return ''; } }
+  return String(v);
+}
+function rvBaseLabel(l) { return String(l).replace(/\b(path|url|link|doc|document|file|storage)\b/ig,'').replace(/[–\s]+/g,' ').trim().toLowerCase(); }
+function rvCollect(val, label, rows, docs, nameHint) {
+  if (val === null || val === undefined || val === '') return;
+  if (Array.isArray(val)) {
+    val.forEach((it, i) => rvCollect(it, val.length > 1 ? `${label} ${i + 1}` : label, rows, docs));
+    return;
+  }
+  if (typeof val === 'object') {
+    if (typeof val.toDate === 'function' || (val.seconds && val.nanoseconds !== undefined)) {
+      const d = rvDateVal(val); if (d) rows.push({ label, value: d }); return;
+    }
+    const hasFile = Object.values(val).some(v => rvIsUrl(v) || rvIsStoragePath(v));
+    const nm = nameHint || (hasFile ? (val.name || val.fileName || val.documentName || '') : '');
+    Object.entries(val).forEach(([k, v]) => {
+      if (RV_SKIP_KEYS.has(k)) return;
+      if (hasFile && /^(name|fileName|documentName)$/.test(k)) return;
+      rvCollect(v, `${label} – ${rvPretty(k)}`, rows, docs, nm);
+    });
+    return;
+  }
+  if (rvIsUrl(val)) { docs.push({ label, url: val, name: nameHint }); return; }
+  if (rvIsStoragePath(val)) { docs.push({ label, path: val, name: nameHint }); return; }   // path ko text me nahi dikhana
+  if (typeof val === 'boolean') val = val ? 'Yes' : 'No';
+  rows.push({ label, value: String(val) });
+}
+function rvMergeDocs(docs) {
+  const map = new Map();
+  docs.forEach(d => {
+    const key = rvBaseLabel(d.label) || d.label;
+    const cur = map.get(key) || { label: d.label.replace(/\s*–?\s*\b(path|url|link|storage)\b.*$/i,'').trim() || d.label };
+    if (d.url) cur.url = d.url;
+    if (d.path) cur.path = d.path;
+    if (d.name && !cur.name) cur.name = d.name;
+    map.set(key, cur);
+  });
+  return [...map.values()];
+}
+async function rvDocAction(idx, mode) {
+  const d = rvDocRegistry[idx]; if (!d) return;
+  let url = d.url;
+  if (!url && d.path) {
+    try { url = await storage.ref(d.path).getDownloadURL(); }
+    catch (e) { console.error(e); showToast('File load nahi ho paayi', 'error'); return; }
+  }
+  if (!url) { showToast('No file available', 'error'); return; }
+  const fname = d.name || (d.path ? d.path.split('/').pop() : (d.label.replace(/[^a-z0-9]+/gi,'_') + '.pdf'));
+  if (mode === 'download') downloadFile(url, fname); else loadDocIntoPane(url, fname);
+}
+function rvBuildExtraSections(user) {
+  const groups = [
+    { title: 'Passport Details', icon: 'fa-passport', re: /passport/i, skip: ['passportNumber'] },
+    { title: 'Visa Details', icon: 'fa-stamp', re: /visa/i, skip: [] },
+    { title: 'Bank Details', icon: 'fa-building-columns', re: /bank|ifsc|swift|accountnumber|accountno|accountholder|account_no|branchname/i, skip: [] }
+  ];
+  const containers = ['nextOfKin','addressAndKin','addressKin','personal','personalInfo','personalDetails','kin'];
+  const skipTop = new Set(['documents','medical','cv','education','stcwCertificates','declaration','availability']);
+  let out = '';
+  groups.forEach(g => {
+    const rows = [], rawDocs = [];
+    Object.keys(user).forEach(k => {
+      if (skipTop.has(k) || g.skip.includes(k) || !g.re.test(k)) return;
+      rvCollect(user[k], rvPretty(k), rows, rawDocs);
+    });
+    containers.forEach(c => {
+      const o = user[c];
+      if (o && typeof o === 'object' && !Array.isArray(o)) {
+        Object.keys(o).forEach(k => { if (g.re.test(k)) rvCollect(o[k], rvPretty(k), rows, rawDocs); });
+      }
+    });
+    const dcs = user.documents || {};
+    Object.keys(dcs).forEach(k => {
+      if (!g.re.test(k)) return;
+      const d = dcs[k];
+      if (k.toLowerCase() === 'passport' && d && typeof d === 'object') {
+        const copy = { ...d }; delete copy.name; delete copy.uploaded;
+        rvCollect(copy, 'Passport', rows, rawDocs);
+      } else {
+        rvCollect(d, rvPretty(k), rows, rawDocs);
+      }
+    });
+    const docs = rvMergeDocs(rawDocs);
+    if (!rows.length && !docs.length) return;
+    out += `<div class="rv-section-title"><i class="fas ${g.icon}"></i> ${g.title}</div>`;
+    out += `<div class="rv-table-wrap"><table class="rv-table"><thead><tr><th>Field</th><th>Details</th></tr></thead><tbody>`;
+    rows.forEach(r => {
+      out += `<tr><td>${escapeHtml(r.label)}</td><td>${escapeHtml(r.value)}</td></tr>`;
+    });
+    docs.forEach(d => {
+      const idx = rvDocRegistry.push(d) - 1;
+      out += `<tr><td>${escapeHtml(d.label || 'Document')} Document</td><td>
+        <button class="btn-doc" onclick="rvDocAction(${idx},'preview')"><i class="fas fa-eye"></i> Preview</button>
+        <button class="btn-doc dl" onclick="rvDocAction(${idx},'download')"><i class="fas fa-download"></i></button></td></tr>`;
+    });
+    out += `</tbody></table></div>`;
+  });
+  return out;
+}
+
+async function openUserDetails(userId) {
+  const overlay = document.getElementById('reviewOverlay');
+  overlay.classList.add('active');
+  document.getElementById('rvMainContent').innerHTML = `<div style="text-align:center;padding:60px;color:var(--slate);"><i class="fas fa-spinner fa-spin" style="font-size:24px;"></i></div>`;
+  resetDocPane();
+
+  try {
+    const doc = await db.collection('users').doc(userId).get();
+    if (!doc.exists) {
+      document.getElementById('rvMainContent').innerHTML = '<div class="empty-box" style="color:#b91c1c;">User not found</div>';
+      return;
+    }
+
+    const user = doc.data();
+    user.userId = userId;
+    currentModalUserId = userId;
+    currentModalUserData = user;
+
+    const fullName = `${user.firstName || ''} ${user.surname || ''}`.trim() || 'Unknown';
+    document.getElementById('rvUserName').textContent = fullName;
+    document.getElementById('rvUserSub').textContent = `${user.currentRank || user.selectedRank || 'Rank N/A'} · ${user.email || 'No email'}`;
+
+    const badge = document.getElementById('rvUserBadge');
+    if (user.goldId) { badge.textContent = `Approved · ${user.goldId}`; badge.className = 'status-badge-lg approved'; }
+    else if (user.applicationStatus === 'rejected' || user.applicationStatus === 'reject') { badge.textContent = 'Rejected'; badge.className = 'status-badge-lg rejected'; }
+    else { badge.textContent = isUserSubmitted(user) ? 'Submitted' : 'Not submitted'; badge.className = 'status-badge-lg pending'; }
+
+    let html = '';
+
+    html += `<div class="rv-section-title"><i class="fas fa-user"></i> Personal Information</div>`;
+    const photoUrl = user.profilePhoto || user.photo || user.profilePic;
+    if (isValidPhotoUrl(photoUrl)) {
+      html += `<div class="profile-photo-wrap"><img src="${photoUrl}" class="profile-photo" alt="Profile" onerror="this.style.display='none'"/><div><div style="font-weight:700;font-size:1rem;color:var(--navy);">${escapeHtml(fullName)}</div><div style="font-size:.8rem;color:var(--slate);margin-top:3px;">${escapeHtml(user.currentRank || 'N/A')} · ${escapeHtml(user.nationality || 'N/A')}</div></div></div>`;
+    }
+    html += `<div class="rv-grid">`;
+    const basicFields = [
+      { label: 'User ID', value: user.userId },
+      { label: 'First Name', value: user.firstName },
+      { label: 'Middle Name', value: user.middleName },
+      { label: 'Surname', value: user.surname },
+      { label: 'Full Name', value: user.fullName || fullName },
+      { label: 'Email', value: user.email },
+      { label: 'Alternate Email', value: user.alternateEmail },
+      { label: 'Phone Number', value: user.phoneNumber || user.mobileNumber },
+      { label: 'Phone Verified', value: user.phoneVerified ? 'Yes' : 'No' },
+      { label: 'Date of Birth', value: user.dob },
+      { label: 'Place of Birth', value: user.placeOfBirth },
+      { label: 'Nationality', value: user.nationality },
+      { label: 'Marital Status', value: user.maritalStatus },
+      { label: 'Department', value: user.department },
+      { label: 'Nearest Airport', value: user.nearestAirport },
+      { label: 'Current Rank', value: user.currentRank },
+      { label: 'Selected Rank', value: user.selectedRank },
+      { label: 'Last Rank Held', value: user.lastRankHeld },
+      { label: 'Last Vessel Name', value: user.lastVesselName },
+      { label: 'Last Vessel Date', value: user.lastVesselDate },
+      { label: 'Is Fresher', value: user.isFresher ? 'Yes' : 'No' },
+      { label: 'CDC Number', value: user.cdcNumber },
+      { label: 'INDOs Number', value: user.indosNumber },
+      { label: 'Passport Number', value: user.passportNumber },
+      { label: 'Vessel', value: user.vesselName || user.shipName || user.assignedVessel || user.currentVessel || user.vessel },
+      { label: 'Application Status', value: user.applicationStatus || 'pending' },
+      { label: 'Gold ID', value: user.goldId || 'Not generated' },
+      { label: 'Application Submitted', value: user.applicationSubmitted ? 'Yes' : 'No' },
+      { label: 'Email Verified', value: user.emailVerified ? 'Yes' : 'No' },
+      { label: 'Submission Date', value: user.submissionDate ? new Date(user.submissionDate).toLocaleString() : null },
+      { label: 'Created At', value: user.createdAt ? new Date(user.createdAt).toLocaleString() : null },
+      { label: 'Last Updated', value: user.lastUpdated ? new Date(user.lastUpdated).toLocaleString() : null },
+      { label: 'Admin Remarks', value: user.adminRemarks }
+    ];
+    basicFields.forEach(f => {
+      const val = f.value || 'N/A';
+      html += `<div class="rv-item"><div class="lbl">${f.label}</div><div class="val ${val==='N/A'?'empty':''}">${escapeHtml(String(val))}</div></div>`;
+    });
+    html += `</div>`;
+
+    const currentAddress = user.currentAddress || {};
+    if (Object.keys(currentAddress).length > 0) {
+      html += `<div class="rv-section-title"><i class="fas fa-home"></i> Current Address</div><div class="rv-grid">`;
+      ['addressLine','city','state','country','pincode'].forEach(f => {
+        const val = currentAddress[f] || 'N/A';
+        const label = f.charAt(0).toUpperCase() + f.slice(1).replace(/([A-Z])/g,' $1');
+        html += `<div class="rv-item"><div class="lbl">${label}</div><div class="val ${val==='N/A'?'empty':''}">${escapeHtml(String(val))}</div></div>`;
+      });
+      html += `</div>`;
+    }
+    
+   const permanentAddress = user.presentAddress || user.permanentAddress || {};
+if (Object.keys(permanentAddress).length > 0) {
+  html += `<div class="rv-section-title"><i class="fas fa-home"></i> Permanent Address</div><div class="rv-grid">`;
+  ['addressLine','city','state','country','pincode'].forEach(f => {
+    const val = permanentAddress[f] || 'N/A';
+    const label = f.charAt(0).toUpperCase() + f.slice(1).replace(/([A-Z])/g,' $1');
+    html += `<div class="rv-item"><div class="lbl">${label}</div><div class="val ${val==='N/A'?'empty':''}">${escapeHtml(String(val))}</div></div>`;
+  });
+  html += `</div>`;
+}
+
+    const availability = user.availability || {};
+    const availObj = (availability && typeof availability === 'object' && typeof availability.toDate !== 'function') ? availability : {};
+    const availDateRaw = availObj.availabilityDate || user.availabilityDate || (typeof availability === 'string' ? availability : '') || (availability && typeof availability.toDate === 'function' ? availability : '');
+    const availNotesRaw = availObj.availabilityNotes || user.availabilityNotes;
+    if (Object.keys(availObj).length > 0 || user.noticePeriod || availDateRaw || availNotesRaw) {
+      html += `<div class="rv-section-title"><i class="fas fa-calendar"></i> Availability & Notice</div><div class="rv-grid">`;
+      [
+        { label: 'Availability Date', value: rvDateVal(availDateRaw) },
+        { label: 'Availability Notes', value: availNotesRaw },
+        { label: 'Notice Period', value: user.noticePeriod }
+      ].forEach(f => {
+        const val = f.value || 'N/A';
+        html += `<div class="rv-item"><div class="lbl">${f.label}</div><div class="val ${val==='N/A'?'empty':''}">${escapeHtml(String(val))}</div></div>`;
+      });
+      html += `</div>`;
+    }
+
+    const documents = user.documents || {};
+    const docTypes = ['aadhar','pan','passport'];
+    const docLabels = { aadhar:'Aadhar', pan:'PAN', passport:'Passport' };
+    const hasDocs = docTypes.some(d => documents[d] && documents[d].uploaded);
+    if (hasDocs) {
+      html += `<div class="rv-section-title"><i class="fas fa-id-card"></i> Documents</div><div class="doc-card-grid">`;
+      docTypes.forEach(docKey => {
+        const d = documents[docKey] || {};
+        if (d.uploaded && d.url) {
+          html += `
+            <div class="doc-card">
+              <div style="font-size:.68rem;text-transform:uppercase;color:var(--slate);font-weight:700;">${docLabels[docKey]}</div>
+              <strong>${escapeHtml(d.name || 'Document')}</strong>
+              <div class="dc-actions">
+                <button class="btn-doc" onclick="loadDocIntoPane('${d.url}','${escapeHtml(d.name || docKey+'.pdf')}')"><i class="fas fa-eye"></i> Preview</button>
+                <button class="btn-doc dl" onclick="downloadFile('${d.url}','${escapeHtml(d.name || docKey+'.pdf')}')"><i class="fas fa-download"></i></button>
+              </div>
+            </div>`;
+        }
+      });
+      html += `</div>`;
+    }
+
+    html += rvBuildExtraSections(user);
+
+    const medical = user.medical || {};
+    if (Object.keys(medical).length > 0) {
+      html += `<div class="rv-section-title"><i class="fas fa-heartbeat"></i> Medical Information</div><div class="rv-grid">`;
+      [
+        {label:'Blood Group',value:medical.bloodGroup},{label:'Height',value:medical.height},{label:'Weight',value:medical.weight},
+        {label:'Allergies',value:medical.allergies || 'None'},{label:'Medications',value:medical.medications || 'None'},
+        {label:'Chronic Diseases',value:medical.chronicDiseases || 'None'},{label:'Tattoo',value:medical.tattoo || 'No'},
+        {label:'Tattoo Location',value:medical.tattooLocation},{label:'Piercing',value:medical.piercing || 'No'},
+        {label:'COVID Status',value:medical.covidStatus},{label:'Yellow Fever Date',value:medical.yellowFeverDate},
+        {label:'Medical Cert Number',value:medical.medicalCertNumber},{label:'Medical Expiry Date',value:medical.medicalExpiryDate}
+      ].forEach(f => {
+        const val = f.value || 'N/A';
+        html += `<div class="rv-item"><div class="lbl">${f.label}</div><div class="val ${(val==='N/A'||val==='None')?'empty':''}">${escapeHtml(String(val))}</div></div>`;
+      });
+      html += `</div>`;
+
+      if (medical.medicalCertUrl) {
+        html += `<div class="doc-card-grid" style="margin-top:12px;"><div class="doc-card">
+          <div style="font-size:.68rem;text-transform:uppercase;color:var(--slate);font-weight:700;">Medical Certificate</div>
+          <strong>${escapeHtml(medical.medicalCertName || 'Medical Certificate')}</strong>
+          <div class="dc-actions">
+            <button class="btn-doc" onclick="loadDocIntoPane('${medical.medicalCertUrl}','${escapeHtml(medical.medicalCertName || 'medical_cert.pdf')}')"><i class="fas fa-eye"></i> Preview</button>
+            <button class="btn-doc dl" onclick="downloadFile('${medical.medicalCertUrl}','${escapeHtml(medical.medicalCertName || 'medical_cert.pdf')}')"><i class="fas fa-download"></i></button>
+          </div></div></div>`;
+      }
+    }
+
+    const nextOfKin = user.nextOfKin || {};
+    if (Object.keys(nextOfKin).length > 0) {
+      html += `<div class="rv-section-title"><i class="fas fa-users"></i> Next of Kin</div><div class="rv-grid">`;
+      ['fullName','relationship','phoneNumber','email','address'].forEach(f => {
+        const val = nextOfKin[f] || 'N/A';
+        const label = f.charAt(0).toUpperCase() + f.slice(1).replace(/([A-Z])/g,' $1');
+        html += `<div class="rv-item"><div class="lbl">${label}</div><div class="val ${val==='N/A'?'empty':''}">${escapeHtml(String(val))}</div></div>`;
+      });
+      html += `</div>`;
+    }
+
+    const uniformDetails = user.uniformDetails || {};
+    if (Object.keys(uniformDetails).length > 0) {
+      html += `<div class="rv-section-title"><i class="fas fa-tshirt"></i> Uniform Details</div><div class="rv-grid">`;
+      ['shirtSize','pantSize','shoeSize','capSize','jacketSize','beltSize','tShirtSize','sizeStandard','specialRequirements'].forEach(f => {
+        const val = uniformDetails[f] || 'N/A';
+        const label = f.charAt(0).toUpperCase() + f.slice(1).replace(/([A-Z])/g,' $1');
+        html += `<div class="rv-item"><div class="lbl">${label}</div><div class="val ${val==='N/A'?'empty':''}">${escapeHtml(String(val))}</div></div>`;
+      });
+      html += `</div>`;
+    }
+
+    const cv = user.cv || {};
+    if (cv.fileName && cv.fileUrl) {
+      html += `<div class="rv-section-title"><i class="fas fa-file-pdf"></i> CV / Resume</div><div class="doc-card-grid"><div class="doc-card">
+        <strong>${escapeHtml(cv.fileName)}</strong>
+        <div class="meta">${cv.fileSize ? (cv.fileSize/1024).toFixed(1) + ' KB' : ''}</div>
+        <div class="dc-actions">
+          <button class="btn-doc" onclick="loadDocIntoPane('${cv.fileUrl}','${escapeHtml(cv.fileName)}')"><i class="fas fa-eye"></i> Preview</button>
+          <button class="btn-doc dl" onclick="downloadFile('${cv.fileUrl}','${escapeHtml(cv.fileName)}')"><i class="fas fa-download"></i></button>
+        </div></div></div>`;
+    }
+
+    const stcwCerts = user.stcwCertificates || [];
+    if (stcwCerts.length > 0) {
+      html += `<div class="rv-section-title"><i class="fas fa-anchor"></i> STCW Certificates (${stcwCerts.length})</div><div class="doc-card-grid">`;
+      stcwCerts.forEach(c => {
+        const hasFile = c.documentUrl && c.documentUrl.startsWith('http');
+        html += `
+          <div class="doc-card">
+            <strong>${escapeHtml(c.certificateName || 'N/A')}</strong>
+            <div class="meta"><i class="fas fa-hashtag"></i> ${escapeHtml(c.certificateNumber || 'N/A')}</div>
+            <div class="meta"><i class="fas fa-calendar-alt"></i> Expiry: ${escapeHtml(c.expiryDate || 'N/A')} · Issue: ${escapeHtml(c.issueDate || 'N/A')}</div>
+            <div class="meta"><i class="fas fa-building"></i> ${escapeHtml(c.issuingAuthority || 'N/A')}</div>
+            ${hasFile ? `
+              <div class="dc-actions">
+                <button class="btn-doc" onclick="loadDocIntoPane('${c.documentUrl}','${escapeHtml(c.documentName || (c.certificateName||'cert')+'.pdf')}')"><i class="fas fa-eye"></i> Preview</button>
+                <button class="btn-doc dl" onclick="downloadFile('${c.documentUrl}','${escapeHtml(c.documentName || (c.certificateName||'cert')+'.pdf')}')"><i class="fas fa-download"></i></button>
+              </div>` : `<div class="meta" style="color:#A6B1C2;"><i class="fas fa-file"></i> No document uploaded</div>`}
+          </div>`;
+      });
+      html += `</div>`;
+    }
+
+    const edu = user.education || [];
+    if (edu.length > 0) {
+      html += `<div class="rv-section-title"><i class="fas fa-graduation-cap"></i> Education (${edu.length})</div><div class="doc-card-grid">`;
+      edu.forEach(e => {
+        html += `
+          <div class="doc-card">
+            <strong>${escapeHtml(e.degree || e.course || 'N/A')}</strong>
+            <div class="meta"><i class="fas fa-university"></i> ${escapeHtml(e.institute || e.school || 'N/A')}</div>
+            <div class="meta"><i class="fas fa-calendar"></i> Year: ${escapeHtml(e.year || 'N/A')}</div>
+            ${e.certificateUrl ? `<div class="dc-actions"><button class="btn-doc" onclick="loadDocIntoPane('${e.certificateUrl}','${escapeHtml(e.certificateName || 'education_cert.pdf')}')"><i class="fas fa-eye"></i> Preview</button></div>` : ''}
+          </div>`;
+      });
+      html += `</div>`;
+    }
+
+    const exp = user.experience || user.professionalExperience || [];
+    if (exp.length > 0) {
+      html += `<div class="rv-section-title"><i class="fas fa-briefcase"></i> Experience (${exp.length})</div><div class="doc-card-grid">`;
+      exp.forEach(e => {
+        html += `
+          <div class="doc-card">
+            <strong><i class="fas fa-ship"></i> ${escapeHtml(e.vesselName || e.vessel || 'N/A')}</strong>
+            <div class="meta"><i class="fas fa-user-tie"></i> ${escapeHtml(e.rankHeld || e.rank || 'N/A')} · ${escapeHtml(e.companyName || e.company || 'N/A')}</div>
+            <div class="meta"><i class="fas fa-calendar-alt"></i> ${escapeHtml(e.joinDate || e.from || '')} – ${escapeHtml(e.signOffDate || e.to || '')}</div>
+          </div>`;
+      });
+      html += `</div>`;
+    }
+
+    const decl = user.declaration || {};
+    if (Object.keys(decl).length > 0) {
+      html += `<div class="rv-section-title"><i class="fas fa-file-signature"></i> Declaration</div><div class="rv-grid">`;
+      ['name','place','date','accepted','submittedAt','signature'].forEach(f => {
+        const label = f.charAt(0).toUpperCase() + f.slice(1).replace(/([A-Z])/g,' $1');
+        let val = decl[f];
+        if (typeof val === 'boolean') val = val ? 'Accepted' : 'Not Accepted';
+        val = val || 'N/A';
+        html += `<div class="rv-item"><div class="lbl">${label}</div><div class="val ${val==='N/A'?'empty':''}">${escapeHtml(String(val))}</div></div>`;
+      });
+      html += `</div>`;
+    }
+
+    document.getElementById('rvMainContent').innerHTML = html;
+
+    const isApproved = !!user.goldId || user.applicationStatus === 'approved' || user.applicationStatus === 'verified';
+    const isRejected = user.applicationStatus === 'rejected' || user.applicationStatus === 'reject';
+    const actions = document.getElementById('rvActions');
+    const submittedOk = isUserSubmitted(user);
+    const heldId = knownGoldId(user, userId);
+    const approveBtn = !submittedOk
+      ? `<button class="btn-lg disabled" disabled title="Available after the application form is submitted"><i class="fas fa-hourglass-half"></i> Form not submitted yet</button>`
+      : (isRejected && heldId
+          ? `<button class="btn-lg approve" onclick="handleApproveFromModal()"><i class="fas fa-check"></i> Accept Again (Gold ID ${escapeHtml(heldId)})</button>`
+          : `<button class="btn-lg approve" onclick="handleApproveFromModal()"><i class="fas fa-check"></i> Approve & Generate Gold ID</button>`);
+    if (isApproved && !isRejected) {
+      actions.innerHTML = `
+        <button class="btn-lg disabled" disabled><i class="fas fa-check-circle"></i> Already Approved (${escapeHtml(String(user.goldId || ''))})</button>
+        <button class="btn-lg approve" onclick="openSendDialog('u:${escapeHtml(currentModalUserId)}')"><i class="fas fa-paper-plane"></i> Send to Client</button>
+        <button class="btn-lg reject" onclick="handleRejectFromModal()"><i class="fas fa-times"></i> Reject</button>`;
+    } else if (isRejected) {
+      actions.innerHTML = `
+        ${approveBtn}
+        <button class="btn-lg disabled" disabled><i class="fas fa-times-circle"></i> Already Rejected</button>`;
+    } else {
+      actions.innerHTML = `
+        ${approveBtn}
+        <button class="btn-lg reject" onclick="handleRejectFromModal()"><i class="fas fa-times"></i> Reject</button>`;
+    }
+
+  } catch (err) {
+    console.error(err);
+    document.getElementById('rvMainContent').innerHTML = `<div class="empty-box" style="color:#b91c1c;">Error loading user: ${err.message}</div>`;
+  }
+}
+
+function resetDocPane() {
+  document.getElementById('docPaneTitle').innerHTML = `<i class="fas fa-file-alt"></i> Document Preview`;
+  document.getElementById('docPaneActions').innerHTML = '';
+  document.getElementById('docPaneBody').innerHTML = `
+    <div class="doc-placeholder">
+      <i class="fas fa-folder-open"></i>
+      <p>Select any document, certificate, or CV<br>from the left to preview it here.</p>
+    </div>`;
+}
+
+function loadDocIntoPane(fileUrl, fileName) {
+  const title = document.getElementById('docPaneTitle');
+  const body = document.getElementById('docPaneBody');
+  const actions = document.getElementById('docPaneActions');
+
+  title.innerHTML = `<i class="fas fa-file-alt"></i> ${escapeHtml(fileName || 'Document')}`;
+  actions.innerHTML = `<button class="btn-doc-mini" onclick="downloadFile('${fileUrl}','${escapeHtml(fileName || 'file')}')"><i class="fas fa-download"></i> Download</button>
+    <button class="btn-doc-mini" onclick="window.open('${fileUrl}','_blank')"><i class="fas fa-up-right-from-square"></i> Open</button>`;
+
+  if (!fileUrl) { body.innerHTML = `<div class="doc-placeholder"><i class="fas fa-file-circle-xmark"></i><p>No file available</p></div>`; return; }
+
+  const lower = (fileUrl + ' ' + (fileName||'')).toLowerCase();
+  const isPdf = lower.includes('.pdf');
+  const isImage = ['.jpg','.jpeg','.png','.gif','.webp'].some(ext => lower.includes(ext));
+
+  if (isPdf) body.innerHTML = `<iframe src="${fileUrl}" title="Document"></iframe>`;
+  else if (isImage) body.innerHTML = `<img src="${fileUrl}" alt="Document"/>`;
+  else body.innerHTML = `<div class="doc-placeholder"><i class="fas fa-file"></i><p>Preview not available for this file type.<br>Use Download or Open to view it.</p></div>`;
+}
+
+function downloadFile(fileUrl, fileName) {
+  if (!fileUrl) { showToast('No file URL available', 'error'); return; }
+  const a = document.createElement('a');
+  a.href = fileUrl; a.target = '_blank'; a.download = fileName || 'download';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  showToast(`Downloading: ${fileName || 'file'}`, 'success');
+}
+
+function closeReview() {
+  document.getElementById('reviewOverlay').classList.remove('active');
+  currentModalUserId = null;
+  currentModalUserData = null;
+}
+
+async function handleApproveFromModal() {
+  if (!currentModalUserId || !currentModalUserData) return showToast('No user data', 'error');
+  if (currentModalUserData.goldId) return showToast(`Already has Gold ID: ${currentModalUserData.goldId}`, 'info');
+  if (!isUserSubmitted(currentModalUserData)) return showToast('The application form has not been submitted yet. A Gold ID can be approved only after submission.', 'error', 5000);
+
+  const kept = knownGoldId(currentModalUserData, currentModalUserId);   // same ID is restored after a rejection
+  if (!confirm(kept ? `Accept this application again? The previous Gold ID ${kept} will be restored.` : 'Approve this user and generate Gold ID?')) return;
+
+  try {
+    let goldId = kept;
+    if (!goldId) {
+      const year = new Date().getFullYear();
+      const serial = await getNextSerialNumber();
+      goldId = `${year}${serial.toString().padStart(5, '0')}`;
+    }
+
+    await db.collection('users').doc(currentModalUserId).update({
+      goldId: goldId,
+      reservedGoldId: goldId,
+      previousGoldId: goldId,
+      approvedAt: new Date().toISOString(),
+      applicationStatus: "approved",
+      statusUpdatedAt: new Date().toISOString(),
+      adminRemarks: `Approved with Gold ID: ${goldId}`
+    });
+
+    // Gold ID email
+    const userEmail = getUserEmail(currentModalUserData);
+    const userName = getUserName(currentModalUserData);
+
+    const mailed = await sendGoldIdEmail(userEmail, userName, goldId);
+    if (mailed) {
+      showToast(`Gold ID "${goldId}" ${kept ? 'restored' : 'generated'} & email sent to ${userEmail}!`, 'success');
+    } else {
+      showToast(`Gold ID "${goldId}" saved, but email NOT sent: ${lastMailError}`, 'error', 7000);
+    }
+
+    loadVerificationData();
+    closeReview();
+  } catch (err) {
+    showToast('Error: ' + err.message, 'error');
+  }
+}
+
+async function handleRejectFromModal() {
+  if (!currentModalUserId) return showToast('No user data', 'error');
+  
+  if (currentModalUserData?.goldId) {
+    if (!confirm('This user is already approved. Rejecting removes the Gold ID from the profile; the same Gold ID is restored if the application is accepted again. Continue?')) return;
+  }
+  
+  // Reason dialog kholo
+  openRejectDialog(currentModalUserId);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', async function () {
+  renderNotifications();
+  await loadNotifStore();               // load already-sent notifications first
+  startGlobalUserListener();
+  startClientResponseListener();
+  startClientTrackingListeners();
+  startVesselListener();
+  startOnboardNotificationListener();
+  loadVerificationData();
+  setTimeout(() => { isInitialLoad = false; console.log('Notification system LIVE.'); }, 3000);
+  console.log('Admin Dashboard initialised. All notification listeners LIVE.');
+});
+
+// ---------- EmailJS (same account as the crew form) ----------
+const ADMIN_EMAILJS = { publicKey: "TSK3Xq7rhBhQ4Adr2", serviceId: "service_6n1stkr", templateId: "template_558s4ct" };
+emailjs.init(ADMIN_EMAILJS.publicKey);
+
+function nowIST() { return new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' }); }
+
+let lastMailError = '';
+function getUserEmail(u) { return String((u && (u.email || u.userEmail || u.emailAddress || u.candidateEmail)) || '').trim(); }
+function getUserName(u) { return `${(u && u.firstName) || ''} ${(u && u.surname) || ''}`.trim() || (u && u.fullName) || 'Applicant'; }
+
+/* one place that sends every mail: explicit public key, 1 retry, real error kept in lastMailError */
+async function sendMail(params) {
+  lastMailError = '';
+  if (!params.to_email) { lastMailError = 'No email address found for this user'; return false; }
+  const full = { ...params, user_email: params.to_email, reply_to: params.to_email, to_name: params.name };
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      await emailjs.send(ADMIN_EMAILJS.serviceId, ADMIN_EMAILJS.templateId, full, { publicKey: ADMIN_EMAILJS.publicKey });
+      return true;
+    } catch (e) {
+      lastMailError = (e && (e.text || e.message)) ? `${e.status || ''} ${e.text || e.message}`.trim() : String(e);
+      console.error('EmailJS failed (attempt ' + attempt + '):', e);
+    }
+  }
+  return false;
+}
+
+async function sendGoldIdEmail(userEmail, userName, goldId) {
+  return sendMail({
+    to_email: userEmail,
+    name: userName,
+    email: userEmail,
+    title: "Your Gold ID has been allotted",
+    time: nowIST(),
+    application_id: goldId,
+    message: `Dear ${userName},\n\nCongratulations! We appreciate your time for registration and interest in joining ship with GoodMore Maritime. Your application has been reviewed and validated by GoodMore Maritime Services.\n\n A unique Gold ID has been generated: ${goldId}\n\n GOLD ID will be refrence number for future refrences. You can now log in to Crew Dashboard using your registered email and password.\n\nBest Regards,\nGoodMore Maritime Team`
+  });
+}
+
+async function sendRejectionEmail(userEmail, userName, reason) {
+  return sendMail({
+    to_email: userEmail,
+    name: userName,
+    email: userEmail,
+    subject: "Application Update Required",
+    title: "Application Update Required",
+    time: nowIST(),
+    application_id: "-",
+     message: `Dear ${userName},\n\nWe appreciate your time for registration and interest in joining ship with GoodMore Maritime, We have reviewed your  application. Please update  \n\n ${reason}\n\nPlease log in to your Crew Dashboard, make the required changes and submit your application.\n\nBest Regards,\nGoodMore Maritime Team`
+  });
+}
+
+/* Resend buttons (for users whose mail did not go earlier) */
+async function resendUserEmail(kind) {
+  const u = currentModalUserData; if (!u) return showToast('No user data', 'error');
+  const email = getUserEmail(u), name = getUserName(u);
+  const ok = kind === 'gold'
+    ? await sendGoldIdEmail(email, name, u.goldId)
+    : await sendRejectionEmail(email, name, u.rejectionReason || String(u.adminRemarks || '').replace(/^Rejected:\s*/, '') || 'Not specified');
+  showToast(ok ? `Email sent to ${email}` : `Email failed: ${lastMailError}`, ok ? 'success' : 'error', 7000);
+}
+
+// ---------- REJECT: dialog -> save -> email ----------
+let rejectTargetUserId = null;
+
+function openRejectDialog(userId) {          // call this from your existing "Reject" button
+  rejectTargetUserId = userId;
+  document.getElementById('rejectReasonInput').value = '';
+  document.getElementById('rejectReasonError').style.display = 'none';
+  document.getElementById('rejectReasonOverlay').style.display = 'flex';
+}
+function closeRejectDialog() {
+  document.getElementById('rejectReasonOverlay').style.display = 'none';
+  rejectTargetUserId = null;
+}
+
+async function confirmRejection() {
+  const reason = document.getElementById('rejectReasonInput').value.trim();
+  const errEl = document.getElementById('rejectReasonError');
+  if (!reason) { 
+    errEl.style.display = 'block'; 
+    return; 
+  }
+  errEl.style.display = 'none';
+
+  const btn = document.getElementById('rejectConfirmBtn');
+  btn.disabled = true; 
+  btn.textContent = 'Rejecting...';
+
+  try {
+    const ref = db.collection('users').doc(rejectTargetUserId);
+    const snap = await ref.get();
+    const u = snap.data() || {};
+
+    await ref.set({
+      applicationStatus: 'rejected',
+      rejectionReason: reason,
+      rejectedAt: new Date().toISOString(),
+      statusUpdatedAt: new Date().toISOString(),
+      adminRemarks: `Rejected: ${reason}`,
+      reservedGoldId: knownGoldId(u, rejectTargetUserId) || null,   // keep the same Gold ID for a later re-accept
+      goldId: null,
+      rejectionNoticeSeen: false
+    }, { merge: true });
+
+    const userEmail = getUserEmail(u);
+    const userName = getUserName(u);
+
+    const mailed = await sendRejectionEmail(userEmail, userName, reason);
+
+    showToast(
+      mailed 
+        ? `Application rejected & email sent to ${userEmail}.` 
+        : `Application rejected, but email NOT sent: ${lastMailError}`, 
+      mailed ? 'success' : 'error', mailed ? 3200 : 7000
+    );
+
+    closeRejectDialog();
+    loadVerificationData();
+    closeReview();          // Review overlay bhi band
+  } catch (e) {
+    showToast('Error: ' + e.message, 'error');
+  } finally {
+    btn.disabled = false; 
+    btn.textContent = 'Reject & Send Email';
+  }
+}
+// ---------- ACCEPT: call right after your existing code saves the Gold ID ----------
+async function notifyGoldAllotted(userId, goldId) {
+  const snap = await db.collection('users').doc(userId).get();
+  const u = snap.data() || {};
+  const mailed = await sendGoldIdEmail(getUserEmail(u), getUserName(u), goldId);
+  if (!mailed) alert('Gold ID saved, but the email could not be sent: ' + lastMailError);
+}
+</script>
+</body>
+</html>
