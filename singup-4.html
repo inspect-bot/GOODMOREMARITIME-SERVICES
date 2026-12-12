@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>GoodMore Maritime · Signup</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ----- RESET & GLOBAL ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    [hidden] { display: none !important; }
+
+    :root {
+      --navy: #0a1a2f;
+      --blue: #1e3a6b;
+      --blue-soft: #e8edf5;
+      --line: #dce2eb;
+      --text: #1e2a3a;
+      --muted: #64748b;
+      --ok: #16a34a;
+      --ok-bg: #dcfce7;
+      --err: #b91c1c;
+      --err-bg: #fee2e2;
+      --info: #1e40af;
+      --info-bg: #dbeafe;
+      --warn: #854d0e;
+      --warn-bg: #fef9c3;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--navy);
+    }
+
+    .login-page {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-image: url('Signupbanner.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      position: relative;
+    }
+    .login-page::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(10, 26, 47, 0.40);
+      backdrop-filter: blur(1px);
+      z-index: 1;
+    }
+
+    .login-container {
+      position: relative;
+      z-index: 2;
+      background: white;
+      border-radius: 28px;
+      padding: 36px 36px 30px;
+      max-width: 520px;
+      width: 100%;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+      max-height: 95vh;
+      overflow-y: auto;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .login-container::-webkit-scrollbar { width: 4px; }
+    .login-container::-webkit-scrollbar-thumb { background: var(--blue); border-radius: 4px; }
+
+    .logo { text-align: center; margin-bottom: 14px; }
+    .logo img { max-height: 84px; width: auto; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1)); }
+
+    /* ----- STEPPER ----- */
+    .stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0 22px;
+    }
+    .stepper .step { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 64px; }
+    .stepper .dot {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 700;
+      background: #f1f5f9;
+      color: #94a3b8;
+      border: 2px solid var(--line);
+      transition: all .25s;
+    }
+    .stepper .label { font-size: 12px; font-weight: 600; color: #94a3b8; transition: color .25s; }
+    .stepper .step.active .dot { background: var(--blue); border-color: var(--blue); color: #fff; box-shadow: 0 0 0 4px rgba(30,58,107,.15); }
+    .stepper .step.active .label { color: var(--blue); }
+    .stepper .step.done .dot { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .stepper .step.done .label { color: var(--ok); }
+    .stepper .line { flex: 1 1 40px; max-width: 70px; height: 2px; background: var(--line); margin-bottom: 22px; transition: background .25s; }
+    .stepper .line.done { background: var(--ok); }
+
+    /* ----- PANELS ----- */
+    .panel { display: none; }
+    .panel.active { display: block; animation: panelIn .28s ease; }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+    .panel-head { text-align: center; margin-bottom: 18px; }
+    .panel-head h2 { font-size: 22px; color: var(--navy); font-weight: 700; margin: 10px 0 4px; }
+    .panel-head p { font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .icon-circle {
+      width: 64px; height: 64px;
+      border-radius: 50%;
+      background: var(--blue-soft);
+      color: var(--blue);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 26px;
+    }
+    .icon-circle.ok { background: var(--ok-bg); color: var(--ok); }
+    .chip {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 6px 16px;
+      border-radius: 40px;
+      background: #f1f5f9;
+      color: #1e293b;
+      font-size: 14px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .hint { font-size: 13px; color: #475569; line-height: 1.5; margin-bottom: 12px; text-align: center; }
+
+    /* ----- FORM ----- */
+    #panelForm h2.form-title { text-align: center; font-size: 22px; color: var(--navy); margin-bottom: 4px; font-weight: 700; }
+    #panelForm .form-sub { text-align: center; color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+
+    .login-form-group { margin-bottom: 14px; }
+    .login-form-group label { display: block; font-weight: 600; font-size: 13px; margin-bottom: 4px; color: var(--text); }
+    .login-form-group input,
+    .login-form-group select {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: 'Inter', sans-serif;
+      transition: border .2s;
+      background: #fafcff;
+    }
+    .login-form-group input:focus,
+    .login-form-group select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30, 58, 107, 0.15); }
+    .optional { color: #94a3b8; font-weight: 400; }
+    .req { color: #dc2626; }
+
+    .btn-signup, .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--blue);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .25s;
+      font-family: 'Inter', sans-serif;
+      margin-top: 8px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-signup:hover:not(:disabled), .btn-primary:hover:not(:disabled) { background: var(--navy); transform: translateY(-1px); box-shadow: 0 4px 12px rgba(10, 26, 47, 0.3); }
+    .btn-signup:disabled, .btn-primary:disabled { opacity: .55; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      color: var(--blue);
+      border: 2px solid var(--blue);
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .2s;
+      font-family: 'Inter', sans-serif;
+      margin-top: 10px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-secondary:hover:not(:disabled) { background: var(--blue); color: #fff; }
+    .btn-secondary:disabled { opacity: .55; cursor: not-allowed; }
+
+    .btn-icon {
+      flex: 0 0 auto;
+      width: 48px; height: 48px;
+      border-radius: 10px;
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--blue);
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .btn-icon:hover:not(:disabled) { border-color: var(--blue); }
+    .btn-icon:disabled { opacity: .5; cursor: not-allowed; }
+
+    .login-error {
+      color: #dc2626; font-size: 14px; text-align: center; margin-top: 8px;
+      display: none; background: var(--err-bg); padding: 10px; border-radius: 8px;
+    }
+    .login-loading { display: none; text-align: center; margin-top: 12px; color: var(--muted); }
+    .login-loading i { animation: spin 1s linear infinite; margin-right: 8px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .auth-toggle { text-align: center; margin-top: 16px; font-size: 14px; color: var(--muted); }
+    .auth-toggle a { color: var(--blue); font-weight: 600; cursor: pointer; text-decoration: none; }
+    .auth-toggle a:hover { text-decoration: underline; }
+
+    /* Profile photo */
+    .profile-photo-upload { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .profile-photo-preview {
+      width: 100px; height: 100px; border-radius: 50%;
+      background: var(--blue-soft); border: 3px solid var(--blue);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; cursor: pointer; transition: .2s; position: relative;
+    }
+    .profile-photo-preview:hover { opacity: .85; }
+    .profile-photo-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-photo-preview .placeholder-icon { font-size: 36px; color: #94a3b8; }
+    .profile-photo-preview .upload-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: rgba(0,0,0,.6); color: #fff; font-size: 10px; text-align: center; padding: 4px 0;
+      opacity: 0; transition: .2s;
+    }
+    .profile-photo-preview:hover .upload-overlay { opacity: 1; }
+    .photo-hint { font-size: 12px; color: var(--muted); }
+    .profile-photo-upload input[type="file"] { display: none; }
+    .photo-required { color: #dc2626; font-size: 12px; font-weight: 500; display: none; }
+    .photo-required.show { display: inline; }
+
+    /* Phone input */
+    .phone-input-wrapper { display: flex; gap: 8px; align-items: center; width: 100%; }
+    .phone-input-wrapper .country-select { position: relative; flex-shrink: 0; min-width: 110px; }
+    .phone-input-wrapper .country-select select {
+      width: 100%; padding: 12px 8px 12px 36px;
+      border: 2px solid var(--line); border-radius: 10px;
+      font-size: 13px; font-family: 'Inter', sans-serif; background: #fafcff;
+      appearance: none; cursor: pointer; height: 48px;
+    }
+    .phone-input-wrapper .country-select select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,58,107,.15); }
+    .phone-input-wrapper .flag-icon { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); font-size: 18px; pointer-events: none; line-height: 1; }
+    .phone-input-wrapper .dropdown-arrow { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); color: #94a3b8; font-size: 12px; pointer-events: none; }
+    .phone-input-wrapper .phone-number-input { flex: 1; min-width: 120px; }
+    .phone-input-wrapper .phone-number-input input {
+      width: 100%; padding: 12px 16px; border: 2px solid var(--line); border-radius: 10px;
+      font-size: 14px; font-family: 'Inter', sans-serif; background: #fafcff; height: 48px;
+    }
+    .phone-input-wrapper .phone-number-input input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,58,107,.15); }
+
+    /* ----- CAPTCHA ----- */
+    .captcha-row { display: flex; gap: 10px; align-items: center; justify-content: center; margin-bottom: 10px; }
+    #captchaCanvas { border-radius: 10px; border: 2px solid var(--line); background: #f1f5f9; max-width: 100%; }
+    .captcha-input {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid var(--line);
+      border-radius: 10px;
+      font-size: 18px;
+      letter-spacing: 6px;
+      text-align: center;
+      text-transform: uppercase;
+      font-family: 'Inter', sans-serif;
+      background: #fafcff;
+    }
+    .captcha-input::placeholder { letter-spacing: normal; font-size: 14px; text-transform: none; }
+    .captcha-input:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,58,107,.15); }
+
+    /* ----- OTP BOXES ----- */
+    .otp-boxes { display: flex; gap: 8px; justify-content: center; margin: 4px 0 6px; }
+    .otp-box {
+      flex: 1 1 0;
+      max-width: 52px;
+      height: 58px;
+      border: 2px solid var(--line);
+      border-radius: 12px;
+      text-align: center;
+      font-size: 22px;
+      font-weight: 700;
+      font-family: 'Inter', sans-serif;
+      color: var(--navy);
+      background: #fafcff;
+      transition: border .15s, box-shadow .15s;
+    }
+    .otp-box:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(30,58,107,.15); }
+    .otp-box.filled { border-color: var(--blue); background: #fff; }
+    .otp-box.error { border-color: #dc2626; animation: shake .3s; }
+    @keyframes shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+
+    .link-btn {
+      background: none; border: none; color: var(--blue); font-weight: 600; font-size: 13px;
+      cursor: pointer; font-family: 'Inter', sans-serif; text-decoration: underline;
+    }
+    .link-btn:disabled { color: #94a3b8; text-decoration: none; cursor: not-allowed; }
+    .center-row { text-align: center; margin-top: 12px; }
+
+    /* ----- MESSAGES ----- */
+    .msg { display: none; margin-top: 12px; padding: 10px 14px; border-radius: 10px; font-size: 13px; line-height: 1.5; font-weight: 500; }
+    .msg.show { display: flex; gap: 8px; align-items: flex-start; }
+    .msg i { margin-top: 2px; }
+    .msg.info    { background: var(--info-bg); color: var(--info); }
+    .msg.success { background: var(--ok-bg);   color: #166534; }
+    .msg.error   { background: var(--err-bg);  color: #991b1b; }
+    .msg.warn    { background: var(--warn-bg); color: var(--warn); }
+
+    .tip-box {
+      margin-top: 14px; padding: 12px 14px;
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px;
+      font-size: 12.5px; color: #78350f; line-height: 1.55;
+    }
+    .tip-box strong { color: #78350f; }
+
+    .phase-success { text-align: center; padding: 8px 0 4px; }
+    .phase-success .icon-circle { animation: pop .4s ease; }
+    @keyframes pop { 0% { transform: scale(.6); opacity: 0; } 70% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+    .phase-success h3 { margin-top: 10px; color: #14532d; font-size: 18px; }
+
+    .email-status {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      margin: 14px 0 4px; font-size: 13px; color: var(--muted);
+    }
+    .pulse { width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; animation: pulse 1.4s infinite; }
+    @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .35; transform: scale(.7); } }
+
+    .startover { text-align: center; margin-top: 16px; }
+    .startover a { font-size: 13px; color: var(--blue); font-weight: 600; cursor: pointer; text-decoration: underline; }
+
+    #recaptcha-container { display: flex; justify-content: center; margin-top: 10px; }
+
+    @media (max-width: 480px) {
+      .login-container { padding: 24px 16px 20px; }
+      .phone-input-wrapper { flex-wrap: wrap; }
+      .phone-input-wrapper .country-select { min-width: 100%; }
+      .phone-input-wrapper .phone-number-input { min-width: 100%; }
+      .otp-boxes { gap: 6px; }
+      .otp-box { height: 52px; font-size: 20px; }
+      .stepper .step { min-width: 54px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-container">
+    <div class="logo">
+      <img src="Goodlogo.png" alt="GoodMore Maritime" />
+    </div>
+
+    <!-- STEPPER -->
+    <div class="stepper" id="stepper" aria-label="Registration progress">
+      <div class="step active" data-step="1"><span class="dot">1</span><span class="label">Details</span></div>
+      <div class="line"></div>
+      <div class="step" data-step="2"><span class="dot">2</span><span class="label">Phone</span></div>
+      <div class="line"></div>
+      <div class="step" data-step="3"><span class="dot">3</span><span class="label">Email</span></div>
+    </div>
+
+    <!-- ===================== PANEL 1: DETAILS ===================== -->
+    <section class="panel active" id="panelForm">
+      <h2 class="form-title">Register as a Seafarer with GoodMore Maritime</h2>
+      <p class="form-sub">Create your account to get started</p>
+
+      <form id="signupForm" onsubmit="handleSignup(event)">
+        <div class="login-form-group">
+          <label>Profile Photo <span class="req">*</span></label>
+          <div class="profile-photo-upload">
+            <div class="profile-photo-preview" id="profilePhotoPreview" onclick="document.getElementById('profilePhotoInput').click()">
+              <span class="placeholder-icon"><i class="fas fa-camera"></i></span>
+              <div class="upload-overlay">Tap to upload</div>
+            </div>
+            <span class="photo-hint">Tap to upload a photo from your gallery</span>
+            <span class="photo-required" id="photoRequiredMsg">⚠️ A profile photo is required</span>
+            <input type="file" id="profilePhotoInput" accept="image/*" onchange="handleProfilePhotoUpload(event)" />
+          </div>
+        </div>
+
+        <div class="login-form-group">
+          <label>First Name <span class="req">*</span></label>
+          <input type="text" id="signupFirstName" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Enter your first name" required />
+        </div>
+        <div class="login-form-group">
+          <label>Middle Name <span class="optional">(optional)</span></label>
+          <input type="text" id="signupMiddleName" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Enter your middle name" />
+        </div>
+        <div class="login-form-group">
+          <label>Surname <span class="req">*</span></label>
+          <input type="text" id="signupSurname" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" placeholder="Enter your surname" required />
+        </div>
+        <div class="login-form-group">
+          <label>Password <span class="req">*</span></label>
+          <input type="password" id="signupPassword" autocomplete="new-password" placeholder="Minimum 6 characters" required minlength="6" />
+        </div>
+        <div class="login-form-group">
+          <label>Confirm Password <span class="req">*</span></label>
+          <input type="password" id="signupConfirmPassword" autocomplete="new-password" placeholder="Re-enter your password" required />
+        </div>
+        <div class="login-form-group">
+          <label>Email <span class="req">*</span></label>
+          <input type="email" id="signupEmail" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="email" placeholder="Enter your email address" required />
+        </div>
+        <div class="login-form-group">
+          <label>Phone Number <span class="req">*</span></label>
+          <div class="phone-input-wrapper">
+            <div class="country-select">
+              <span class="flag-icon" id="selectedFlagEmoji"></span>
+              <select id="countryCodeSelect" onchange="updateCountryCode()"></select>
+              <span class="dropdown-arrow"><i class="fas fa-chevron-down"></i></span>
+            </div>
+            <div class="phone-number-input">
+              <input type="tel" id="signupPhone" name="gm-seafarer-phone" placeholder="Enter your phone number" autocomplete="off" inputmode="numeric" required />
+            </div>
+          </div>
+        </div>
+
+        <div id="signupError" class="login-error"></div>
+        <div id="signupLoading" class="login-loading"><i class="fas fa-spinner"></i> Creating your account...</div>
+        <button type="submit" class="btn-signup" id="signupBtn">
+          <i class="fas fa-user-plus"></i> Create Account
+        </button>
+      </form>
+
+      <div class="auth-toggle">
+        <span>Already have an account?</span>
+        <a onclick="redirectToLogin()">Login</a>
+      </div>
+    </section>
+
+    <!-- ===================== PANEL 2: PHONE ===================== -->
+    <section class="panel" id="panelPhone">
+      <div class="panel-head">
+        <div class="icon-circle"><i class="fas fa-mobile-screen-button"></i></div>
+        <h2>Verify your phone number</h2>
+        <p>We will send a one-time code by SMS to</p>
+        <div class="chip" id="verifyPhoneDisplay"></div>
+      </div>
+
+      <!-- Phase A: captcha -->
+      <div id="phaseCaptcha">
+        <p class="hint">Type the characters shown below to continue. You have up to 5 attempts.</p>
+        <div class="captcha-row">
+          <canvas id="captchaCanvas" width="180" height="56"></canvas>
+          <button type="button" class="btn-icon" id="refreshCaptchaBtn" onclick="generateCaptcha()" title="Show a new captcha" aria-label="Show a new captcha"><i class="fas fa-rotate"></i></button>
+        </div>
+        <input type="text" id="captchaInput" class="captcha-input" maxlength="5" autocomplete="off" autocapitalize="characters" placeholder="Enter the characters" />
+        <button type="button" class="btn-primary" id="verifyCaptchaBtn" onclick="verifyPhoneCaptcha()">
+          <i class="fas fa-paper-plane"></i> Send OTP
+        </button>
+      </div>
+
+      <!-- Phase B: OTP -->
+      <div id="phaseOtp" hidden>
+        <p class="hint">Enter the 6-digit code we sent by SMS.</p>
+        <div class="otp-boxes" id="otpBoxes">
+          <input class="otp-box" type="text" inputmode="numeric" autocomplete="one-time-code" aria-label="Digit 1" />
+          <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 2" />
+          <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 3" />
+          <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 4" />
+          <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 5" />
+          <input class="otp-box" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit 6" />
+        </div>
+        <button type="button" class="btn-primary" id="verifyOtpBtn" onclick="verifyPhoneOtp()" disabled>
+          <i class="fas fa-check"></i> Verify phone number
+        </button>
+        <div class="center-row">
+          <button type="button" class="link-btn" id="resendOtpBtn" onclick="resendPhoneOtp()">Resend OTP</button>
+        </div>
+      </div>
+
+      <!-- Phase C: success -->
+      <div id="phaseSuccess" class="phase-success" hidden>
+        <div class="icon-circle ok"><i class="fas fa-check"></i></div>
+        <h3>Phone number verified</h3>
+        <p class="hint">Taking you to email verification...</p>
+      </div>
+
+      <div id="phoneMessage" class="msg" role="status"></div>
+      <div id="recaptcha-container"></div>
+
+      <div class="startover"><a onclick="startOver()">Wrong email or phone number? Start over</a></div>
+    </section>
+
+    <!-- ===================== PANEL 3: EMAIL ===================== -->
+    <section class="panel" id="panelEmail">
+      <div class="panel-head">
+        <div class="icon-circle"><i class="fas fa-envelope-open-text"></i></div>
+        <h2>Verify your email address</h2>
+        <p>We have sent a verification link to</p>
+        <div class="chip" id="verifyEmailDisplay"></div>
+      </div>
+
+      <p class="hint">Open the email and click the link. This page updates automatically once your email is verified. If you do not see it, check your Spam or Promotions folder.</p>
+
+      <div class="email-status"><span class="pulse"></span> Waiting for email verification...</div>
+
+      <!-- Shown only for Yahoo / AOL / similar providers that delay automated mail -->
+      <div class="tip-box" id="yahooTip" hidden>
+        <strong>Yahoo / AOL tip:</strong> Automated emails can take a few minutes and often land in Spam or Bulk.
+        Look for a message from <span id="senderAddress">noreply@crew-manegment.firebaseapp.com</span>.
+      </div>
+
+      <button type="button" class="btn-secondary" id="resendEmailBtn" onclick="resendVerificationEmail()">
+        <i class="fas fa-paper-plane"></i> Resend link
+      </button>
+
+      <div id="emailMessage" class="msg" role="status"></div>
+      <button type="button" class="btn-primary" id="retryWelcomeBtn" onclick="retryWelcomeEmail()" hidden>
+        <i class="fas fa-envelope"></i> Retry welcome email
+      </button>
+
+      <div class="startover"><a onclick="startOver()">Wrong email or phone number? Start over</a></div>
+    </section>
+
+    <!-- ===================== PANEL 4: DONE ===================== -->
+    <section class="panel" id="panelDone">
+      <div class="panel-head">
+        <div class="icon-circle ok"><i class="fas fa-check"></i></div>
+        <h2>Registration complete</h2>
+        <p id="doneText">Your phone number and email address are verified.</p>
+      </div>
+      <p class="hint">Redirecting you to the login page...</p>
+      <button type="button" class="btn-primary" onclick="redirectToLogin()"><i class="fas fa-right-to-bracket"></i> Go to login</button>
+    </section>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="globalToast" style="position:fixed; bottom:30px; left:50%; transform:translateX(-50%); background:#1e293b; color:white; padding:10px 24px; border-radius:40px; z-index:2000; opacity:0; transition:opacity 0.2s; pointer-events:none; font-family:'Inter',sans-serif; font-size:14px; max-width:90vw; text-align:center;">
+  Toast message
+</div>
+
+<!-- Firebase & EmailJS -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+<script>
+  // ============================================================
+  // FIREBASE CONFIG
+  // ============================================================
+  const firebaseConfig = {
+    apiKey: "AIzaSyChwh9-niheSqbdncSVqz38enFw5vFubL0",
+    authDomain: "crew-manegment.firebaseapp.com",
+    projectId: "crew-manegment",
+    storageBucket: "crew-manegment.appspot.com",
+    messagingSenderId: "1010172513520",
+    appId: "1:1010172513520:web:d013bdfd44418ef2df0635",
+    measurementId: "G-L1JBQSJ8P0"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.firestore();
+  const auth = firebase.auth();
+
+  // ============================================================
+  // EMAILJS CONFIG
+  // ============================================================
+  const EMAILJS_CONFIG = {
+    publicKey: "TSK3Xq7rhBhQ4Adr2",
+    serviceId: "service_6n1stkr",
+    templateId: "template_dw2wdqb"
+  };
+  emailjs.init(EMAILJS_CONFIG.publicKey);
+
+  // ============================================================
+  // CONSTANTS & STATE
+  // ============================================================
+  const MAX_VERIFICATION_ATTEMPTS = 5;   // email links per account
+  const MAX_CAPTCHA_ATTEMPTS = 5;        // wrong captcha entries
+  const MAX_OTP_ATTEMPTS = 5;            // SMS sends per account
+  const MAX_OTP_WRONG = 5;               // wrong codes per SMS
+  const OTP_RESEND_SECONDS = 30;
+  const EMAIL_RESEND_SECONDS = 60;
+  const EMAIL_RESEND_SECONDS_STRICT = 90; // Yahoo & similar: slower, to avoid throttling
+  const EMAIL_POLL_MS = 4000;
+  const REQUIRE_PHONE_VERIFICATION = true;
+
+  // Providers that filter or delay automated mail (Yahoo family). Add more here if needed.
+  const STRICT_PROVIDER_REGEX = /@(yahoo\.[a-z.]+|ymail\.com|rocketmail\.com|aol\.[a-z.]+)$/i;
+
+  let profilePhotoDataURL = null;
+  let isPhotoUploaded = false;
+  let createdUserEmail = '';
+  let createdUserUid = '';
+  let createdUserPhone = '';
+
+  let phoneVerifiedLocal = false;
+  let currentCaptchaText = '';
+  let captchaWrongCount = 0;
+  let otpWrongCount = 0;
+  let otpVerifying = false;
+
+  let phoneConfirmationResult = null;
+  let recaptchaVerifier = null;
+  let recaptchaCounter = 0;
+  let otpCooldownTimer = null;
+  let emailPollTimer = null;
+  let resendTimer = null;
+
+  let flowStarted = false;
+  let finalizing = false;
+  let signupInProgress = false;
+
+  // ============================================================
+  // HELPERS
+  // ============================================================
+  const $ = (id) => document.getElementById(id);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  const cleanName = (s) => (s || '').replace(/\s+/g, ' ').trim();
+  const cleanEmail = (s) => (s || '').replace(/\s+/g, '').toLowerCase();
+  const isStrictProvider = (email) => STRICT_PROVIDER_REGEX.test(email || '');
+
+  // Retries an async function (mobile network drops are the main cause of lost profiles)
+  async function withRetry(fn, tries = 3, delay = 800, noRetryCodes = []) {
+    let lastErr;
+    for (let i = 0; i < tries; i++) {
+      try { return await fn(); }
+      catch (e) {
+        lastErr = e;
+        if (e && noRetryCodes.includes(e.code)) break;
+        if (i < tries - 1) await sleep(delay * (i + 1));
+      }
+    }
+    throw lastErr;
+  }
+
+  let toastTimer = null;
+  function showToast(msg, isErr = false) {
+    const t = $('globalToast');
+    t.textContent = msg;
+    t.style.background = isErr ? '#b91c1c' : '#1e293b';
+    t.style.opacity = '1';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => (t.style.opacity = '0'), 3000);
+  }
+
+  // Inline message box. type: info | success | error | warn. Empty text hides it.
+  function setMsg(id, type, text) {
+    const el = $(id);
+    if (!text) { el.className = 'msg'; el.textContent = ''; return; }
+    const icons = { info: 'fa-circle-info', success: 'fa-circle-check', error: 'fa-circle-exclamation', warn: 'fa-triangle-exclamation' };
+    el.className = 'msg show ' + type;
+    el.textContent = '';
+    const i = document.createElement('i');
+    i.className = 'fas ' + icons[type];
+    const s = document.createElement('span');
+    s.textContent = text;
+    el.appendChild(i);
+    el.appendChild(s);
+  }
+
+  // ============================================================
+  // PANELS & STEPPER
+  // ============================================================
+  function setStep(n) {
+    document.querySelectorAll('#stepper .step').forEach((el) => {
+      const i = Number(el.dataset.step);
+      el.classList.toggle('done', i < n);
+      el.classList.toggle('active', i === n);
+      el.querySelector('.dot').innerHTML = i < n ? '<i class="fas fa-check"></i>' : String(i);
+    });
+    document.querySelectorAll('#stepper .line').forEach((l, idx) => l.classList.toggle('done', idx + 1 < n));
+  }
+
+  function showPanel(id, step) {
+    document.querySelectorAll('.panel').forEach((p) => p.classList.toggle('active', p.id === id));
+    setStep(step);
+    document.querySelector('.login-container').scrollTop = 0;
+  }
+
+  function showPhonePhase(name) {
+    ['Captcha', 'Otp', 'Success'].forEach((p) => { $('phase' + p).hidden = p !== name; });
+  }
+
+  function redirectToLogin() { window.location.href = 'index.html'; }
+
+  // ============================================================
+  // COUNTRY
+  // ============================================================
+  const countries = [
+    { code: "+91", flag: "🇮🇳", name: "India" }, { code: "+1", flag: "🇺🇸", name: "United States" },
+    { code: "+44", flag: "🇬🇧", name: "United Kingdom" }, { code: "+63", flag: "🇵🇭", name: "Philippines" },
+    { code: "+61", flag: "🇦🇺", name: "Australia" }, { code: "+49", flag: "🇩🇪", name: "Germany" },
+    { code: "+33", flag: "🇫🇷", name: "France" }, { code: "+81", flag: "🇯🇵", name: "Japan" },
+    { code: "+86", flag: "🇨🇳", name: "China" }, { code: "+82", flag: "🇰🇷", name: "South Korea" },
+    { code: "+55", flag: "🇧🇷", name: "Brazil" }, { code: "+39", flag: "🇮🇹", name: "Italy" },
+    { code: "+34", flag: "🇪🇸", name: "Spain" }, { code: "+7", flag: "🇷🇺", name: "Russia" },
+    { code: "+31", flag: "🇳🇱", name: "Netherlands" }, { code: "+46", flag: "🇸🇪", name: "Sweden" },
+    { code: "+41", flag: "🇨🇭", name: "Switzerland" }, { code: "+47", flag: "🇳🇴", name: "Norway" },
+    { code: "+45", flag: "🇩🇰", name: "Denmark" }, { code: "+358", flag: "🇫🇮", name: "Finland" },
+    { code: "+30", flag: "🇬🇷", name: "Greece" }, { code: "+351", flag: "🇵🇹", name: "Portugal" },
+    { code: "+353", flag: "🇮🇪", name: "Ireland" }, { code: "+43", flag: "🇦🇹", name: "Austria" },
+    { code: "+32", flag: "🇧🇪", name: "Belgium" }, { code: "+60", flag: "🇲🇾", name: "Malaysia" },
+    { code: "+65", flag: "🇸🇬", name: "Singapore" }, { code: "+66", flag: "🇹🇭", name: "Thailand" },
+    { code: "+62", flag: "🇮🇩", name: "Indonesia" }, { code: "+971", flag: "🇦🇪", name: "UAE" },
+    { code: "+966", flag: "🇸🇦", name: "Saudi Arabia" }, { code: "+234", flag: "🇳🇬", name: "Nigeria" },
+    { code: "+27", flag: "🇿🇦", name: "South Africa" }, { code: "+254", flag: "🇰🇪", name: "Kenya" },
+    { code: "+233", flag: "🇬🇭", name: "Ghana" }, { code: "+52", flag: "🇲🇽", name: "Mexico" },
+    { code: "+54", flag: "🇦🇷", name: "Argentina" }, { code: "+56", flag: "🇨🇱", name: "Chile" }
+  ];
+
+  function populateCountrySelect() {
+    const select = $('countryCodeSelect');
+    const sorted = [...countries].sort((a, b) => a.name.localeCompare(b.name));
+    select.innerHTML = '';
+    sorted.forEach((c) => {
+      const o = document.createElement('option');
+      o.value = c.code;
+      o.textContent = `${c.flag} ${c.name} (${c.code})`;
+      o.dataset.flag = c.flag;
+      if (c.code === '+91') o.selected = true;
+      select.appendChild(o);
+    });
+    updateCountryCode();
+  }
+
+  function updateCountryCode() {
+    const select = $('countryCodeSelect');
+    $('selectedFlagEmoji').textContent = select.options[select.selectedIndex].dataset.flag || '🇮🇳';
+  }
+
+  // ============================================================
+  // PROFILE PHOTO (compressed so the Firestore document stays small)
+  // ============================================================
+  function compressImage(file, maxSize = 480, quality = 0.7) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = () => reject(new Error('read-failed'));
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onerror = () => reject(new Error('decode-failed'));
+        img.onload = () => {
+          try {
+            const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(img.width * scale));
+            c.height = Math.max(1, Math.round(img.height * scale));
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            let q = quality;
+            let out = c.toDataURL('image/jpeg', q);
+            while (out.length > 250000 && q > 0.3) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+            resolve(out);
+          } catch (err) { reject(err); }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function handleProfilePhotoUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    try {
+      profilePhotoDataURL = await compressImage(file);
+      isPhotoUploaded = true;
+      const preview = $('profilePhotoPreview');
+      preview.innerHTML = `<img src="${profilePhotoDataURL}" alt="Profile Photo" /><div class="upload-overlay">Tap to change</div>`;
+      preview.style.borderColor = '#10b981';
+      $('photoRequiredMsg').classList.remove('show');
+      showToast('Profile photo uploaded');
+    } catch (err) {
+      console.error('Photo error:', err);
+      showToast('Unable to read this photo. Please try another one.', true);
+    }
+  }
+
+  // ============================================================
+  // PROFILE SAVE (single source of truth, used by signup AND repair)
+  // ============================================================
+  function isProfileComplete(d) {
+    return !!(d && d.userId && d.email && d.firstName && d.surname && d.fullName && d.applicationId);
+  }
+
+  function buildProfile(uid, f, existing = {}) {
+    const fullName = [f.firstName, f.middleName, f.surname].filter(Boolean).join(' ');
+    return {
+      userId: uid,
+      applicationId: existing.applicationId || ('GM-' + uid.substring(0, 8).toUpperCase()),
+      firstName: f.firstName,
+      middleName: f.middleName || '',
+      surname: f.surname,
+      fullName,
+      email: f.email,
+      phoneNumber: f.phoneNumber,
+      profilePhoto: f.profilePhoto || existing.profilePhoto || null,
+      applicationStatus: existing.applicationStatus || 'pending',
+      createdAt: existing.createdAt || new Date().toISOString()
+    };
+  }
+
+  async function saveProfileSafe(uid, f, existing = {}, isNew = false) {
+    const data = buildProfile(uid, f, existing);
+    if (isNew) {
+      Object.assign(data, {
+        emailVerified: false,
+        phoneVerified: false,
+        verificationResendCount: 0,
+        phoneCaptchaWrongCount: 0,
+        welcomeEmailSent: false
+      });
+    }
+    await withRetry(() => db.collection('users').doc(uid).set(data, { merge: true }), 3, 800);
+    return data;
+  }
+
+  // ============================================================
+  // PENDING PROFILE (safety net: survives tab close / refresh / network drop)
+  // ============================================================
+  const PENDING_PROFILE_KEY = 'gm_pending_profile';
+
+  function savePendingProfile(uid, formData) {
+    try {
+      localStorage.setItem(PENDING_PROFILE_KEY, JSON.stringify({ uid, formData, savedAt: Date.now() }));
+    } catch (_) {
+      try {
+        localStorage.setItem(PENDING_PROFILE_KEY, JSON.stringify({ uid, formData: { ...formData, profilePhoto: null }, savedAt: Date.now() }));
+      } catch (__) {}
+    }
+  }
+  function readPendingProfile() {
+    try {
+      const d = JSON.parse(localStorage.getItem(PENDING_PROFILE_KEY) || 'null');
+      return d && d.uid && d.formData ? d : null;
+    } catch (_) { return null; }
+  }
+  function clearPendingProfile() { try { localStorage.removeItem(PENDING_PROFILE_KEY); } catch (_) {} }
+
+  // If a user's profile is missing/incomplete and we still hold their form data, complete it
+  async function repairProfileIfNeeded(u) {
+    if (!u || signupInProgress) return;
+    const pending = readPendingProfile();
+    if (!pending || pending.uid !== u.uid) return;
+    try {
+      const snap = await db.collection('users').doc(u.uid).get();
+      const existing = snap.exists ? snap.data() : {};
+      if (!isProfileComplete(existing)) await saveProfileSafe(u.uid, pending.formData, existing, !snap.exists);
+      clearPendingProfile();
+    } catch (err) {
+      console.warn('Profile repair failed (will retry on next load):', err);
+    }
+  }
+
+  // ============================================================
+  // WELCOME / REGISTRATION EMAIL (EmailJS) - sent only after phone AND email verification
+  // ============================================================
+  
+  // Only ONE tab/device can win this claim, so the welcome email is sent once
+async function claimWelcomeEmail(uid) {
+  const ref = db.collection('users').doc(uid);
+  return db.runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    const d = snap.exists ? snap.data() : {};
+    if (d.welcomeEmailSent === true) return 'already';
+    const lockAt = d.welcomeEmailLockAt ? Date.parse(d.welcomeEmailLockAt) : 0;
+    if (lockAt && (Date.now() - lockAt) < 120000) return 'busy';   // another tab is sending
+    tx.set(ref, { welcomeEmailLockAt: new Date().toISOString() }, { merge: true });
+    return 'claimed';
+  });
+}
+  
+  async function sendWelcomeEmailSafe(uid, email, fullName, firstName, applicationId) {
+    const registeredAt = new Date().toLocaleString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit', month: '2-digit', year: 'numeric',
+      hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+    });
+
+    const emailParams = {
+      to_email: email, email: email, user_email: email, reply_to: email,
+      to_name: fullName, name: fullName, full_name: fullName, first_name: firstName,
+      time: registeredAt,
+      application_id: applicationId,
+      message: `We are delighted to see your registration through our Seafarers Application Portal at GOODMORE MARITIME SERVICES.
+
+Your registration has been verified successfully. Your email address and phone number are confirmed.
+
+Name: ${fullName}
+ Email: ${email}
+Application ID: ${applicationId}
+Registered: ${registeredAt}
+
+We sincerely look forward to you completing your profile and submitting it for our review and verification process.
+
+Best Regards,
+GoodMore Maritime Team`
+    };
+
+    const ref = db.collection('users').doc(uid);
+    // >>> ADD: claim before sending
+    let claim;
+    try { claim = await claimWelcomeEmail(uid); }
+    catch (e) { console.error('Claim failed:', e); return false; }
+    if (claim !== 'claimed') return true;   // already sent / being sent by another tab
+    // <<< END ADD
+    try {
+      await withRetry(() => emailjs.send(EMAILJS_CONFIG.serviceId, EMAILJS_CONFIG.templateId, emailParams), 2, 1500);
+      await ref.set({ welcomeEmailSent: true, welcomeEmailSentAt: new Date().toISOString(), welcomeEmailStatus: 'sent', welcomeEmailError: '' }, { merge: true });
+      return true;
+    } catch (error) {
+      const reason = error ? ((error.status || '') + ' ' + (error.text || error.message || '')).trim() : 'unknown';
+      console.error('Welcome email failed:', reason);
+      await ref.set({ welcomeEmailSent: false, welcomeEmailStatus: 'failed', welcomeEmailError: reason.substring(0, 300) }, { merge: true }).catch(() => {});
+      return false;
+    }
+  }
+
+  // ============================================================
+  // STEP 2: PHONE (captcha -> SMS OTP)
+  // ============================================================
+  function generateCaptcha() {
+    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let text = '';
+    for (let i = 0; i < 5; i++) text += chars.charAt(Math.floor(Math.random() * chars.length));
+    currentCaptchaText = text;
+
+    const canvas = $('captchaCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#f1f5f9';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < 7; i++) {
+      ctx.strokeStyle = 'rgba(30,58,107,' + (0.2 + Math.random() * 0.3) + ')';
+      ctx.beginPath();
+      ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+      ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+      ctx.stroke();
+    }
+    for (let i = 0; i < 5; i++) {
+      ctx.save();
+      ctx.translate(22 + i * 32, 36);
+      ctx.rotate((Math.random() - 0.5) * 0.6);
+      ctx.font = 'bold ' + (26 + Math.floor(Math.random() * 6)) + 'px Inter, sans-serif';
+      ctx.fillStyle = '#0a1a2f';
+      ctx.fillText(text.charAt(i), -8, 0);
+      ctx.restore();
+    }
+    $('captchaInput').value = '';
+  }
+
+  function lockCaptchaUI() {
+    showPhonePhase('Captcha');
+    $('captchaInput').disabled = true;
+    $('verifyCaptchaBtn').disabled = true;
+    $('refreshCaptchaBtn').disabled = true;
+    setMsg('phoneMessage', 'error', 'You have used all ' + MAX_CAPTCHA_ATTEMPTS + ' captcha attempts. Please contact support.');
+  }
+
+  function goToPhoneStep() {
+    showPanel('panelPhone', 2);
+    $('verifyPhoneDisplay').textContent = createdUserPhone;
+    setMsg('phoneMessage', '', '');
+    if (captchaWrongCount >= MAX_CAPTCHA_ATTEMPTS) { lockCaptchaUI(); return; }
+    $('captchaInput').disabled = false;
+    $('verifyCaptchaBtn').disabled = false;
+    $('refreshCaptchaBtn').disabled = false;
+    showPhonePhase('Captcha');
+    generateCaptcha();
+  }
+
+  function verifyPhoneCaptcha() {
+    if (captchaWrongCount >= MAX_CAPTCHA_ATTEMPTS) { lockCaptchaUI(); return; }
+
+    const val = $('captchaInput').value.trim().toUpperCase();
+    if (!val) { setMsg('phoneMessage', 'error', 'Please enter the characters shown in the image.'); return; }
+
+    if (val === currentCaptchaText) {
+      setMsg('phoneMessage', '', '');
+      showPhonePhase('Otp');
+      clearOtp();
+      otpWrongCount = 0;
+      sendPhoneOtp();
+      return;
+    }
+
+    captchaWrongCount++;
+    savePendingVerification();
+    if (auth.currentUser) {
+      db.collection('users').doc(auth.currentUser.uid).set({ phoneCaptchaWrongCount: captchaWrongCount }, { merge: true }).catch(() => {});
+    }
+    if (captchaWrongCount >= MAX_CAPTCHA_ATTEMPTS) {
+      lockCaptchaUI();
+    } else {
+      generateCaptcha();
+      setMsg('phoneMessage', 'error', 'Incorrect captcha (' + captchaWrongCount + ' of ' + MAX_CAPTCHA_ATTEMPTS + ' attempts used). Please try the new one.');
+    }
+  }
+
+  // ----- invisible Google reCAPTCHA (required by Firebase, no tick-box shown to the user) -----
+  let recaptchaSize = 'normal'; // same visible "I'm not a robot" box as the old working version
+
+  async function getRecaptchaVerifier() {
+    if (recaptchaVerifier) return recaptchaVerifier;
+    const wrapper = $('recaptcha-container');
+    wrapper.innerHTML = '';
+    const holder = document.createElement('div');
+    holder.id = 'recaptcha-holder-' + (++recaptchaCounter);
+    wrapper.appendChild(holder);
+    const v = new firebase.auth.RecaptchaVerifier(holder, {
+      size: recaptchaSize,
+      'expired-callback': () => resetRecaptcha()
+    });
+    await v.render();
+    recaptchaVerifier = v;
+    return v;
+  }
+
+  function resetRecaptcha() {
+    try { if (recaptchaVerifier) recaptchaVerifier.clear(); } catch (_) {}
+    recaptchaVerifier = null;
+    const w = $('recaptcha-container');
+    if (w) w.innerHTML = '';
+  }
+
+  function otpErrorMessage(err) {
+    const map = {
+      'auth/invalid-phone-number': 'Invalid phone number. Please check the number and country code.',
+      'auth/too-many-requests': 'Too many attempts. Please wait a while and try again.',
+      'auth/quota-exceeded': 'The SMS limit has been reached. Please try again later.',
+      'auth/invalid-verification-code': 'Incorrect OTP. Please check the code and try again.',
+      'auth/code-expired': 'The OTP has expired. Please request a new one.',
+      'auth/credential-already-in-use': 'This phone number is already linked to another account.',
+      'auth/account-exists-with-different-credential': 'This phone number is already linked to another account.',
+      'auth/captcha-check-failed': 'Security check failed. Please ensure goodmoreship.in is listed in Firebase Authorized domains and API key restrictions.',
+      'auth/operation-not-allowed': 'Phone sign-in is disabled, or this region is blocked in Firebase.',
+      'auth/unauthorized-domain': 'This domain is not listed in Firebase Authorized domains.',
+      'auth/internal-error': 'Firebase internal error. Please check Authorized domains, API key restrictions and the SMS region policy.',
+      'custom/timeout': 'The security check did not load. Please disable any ad blocker or VPN and open this page from goodmoreship.in.'
+    };
+    // Firebase hides the real reason inside the error object: pull it out so it can be read on screen
+    let detail = '';
+    try {
+      const raw = (err && err.customData && err.customData._serverResponse)
+        ? JSON.stringify(err.customData._serverResponse)
+        : ((err && err.message) || '');
+      const m = raw.match(/message\\?"\s*:\s*\\?"([^"\\]+)/);
+      detail = m ? m[1] : '';
+    } catch (_) {}
+    console.error('Full OTP error object:', err);
+    const base = map[err && err.code] || (err && err.message) || 'Something went wrong.';
+    return base + ' [' + ((err && err.code) || 'no-code') + ']' +
+      (detail ? ' Reason from Firebase: ' + detail + '.' : '') +
+      (err && err.code === 'auth/internal-error' ? ' Page opened from: ' + window.location.origin : '');
+  }
+
+  function startOtpCooldown() {
+    const btn = $('resendOtpBtn');
+    let left = OTP_RESEND_SECONDS;
+    clearInterval(otpCooldownTimer);
+    btn.disabled = true;
+    btn.textContent = 'Resend OTP in ' + left + 's';
+    otpCooldownTimer = setInterval(() => {
+      left--;
+      if (left <= 0) {
+        clearInterval(otpCooldownTimer);
+        btn.disabled = false;
+        btn.textContent = 'Resend OTP';
+      } else {
+        btn.textContent = 'Resend OTP in ' + left + 's';
+      }
+    }, 1000);
+  }
+
+  async function sendPhoneOtp() {
+    const btn = $('resendOtpBtn');
+    const user = auth.currentUser;
+    if (!user) {
+      setMsg('phoneMessage', 'error', 'Your session has expired. Please click "Start over" below and sign up again with the same email address.');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Sending...';
+    $('verifyOtpBtn').disabled = true;
+    setMsg('phoneMessage', 'info', recaptchaSize === 'normal'
+      ? 'Please tick "I\'m not a robot" below to receive your OTP.'
+      : 'Sending OTP to ' + createdUserPhone + '...');
+    try {
+      await user.reload();
+      if (user.phoneNumber && user.phoneNumber === createdUserPhone) { await markPhoneVerified(user); return; }
+      if (user.phoneNumber) {
+        try { await user.unlink('phone'); } catch (_) {}
+        await user.reload();
+      }
+      const ref = db.collection('users').doc(user.uid);
+      const snap = await ref.get();
+      const attempts = (snap.exists && snap.data().phoneOtpSendCount) || 0;
+      if (attempts >= MAX_OTP_ATTEMPTS) {
+        setMsg('phoneMessage', 'error', 'You have used all ' + MAX_OTP_ATTEMPTS + ' OTP attempts. Please contact support.');
+        btn.textContent = 'Limit reached';
+        return;
+      }
+      const verifier = await getRecaptchaVerifier();
+      phoneConfirmationResult = await Promise.race([
+        user.linkWithPhoneNumber(createdUserPhone, verifier),
+        new Promise((_, rej) => setTimeout(() => rej({ code: 'custom/timeout' }), 60000))
+      ]);
+      await ref.set({ phoneOtpSendCount: attempts + 1, lastOtpSentAt: new Date().toISOString() }, { merge: true });
+      otpWrongCount = 0;
+      clearOtp();
+      $('verifyOtpBtn').disabled = false;
+      setMsg('phoneMessage', 'success', 'OTP sent to ' + createdUserPhone + ' (' + (attempts + 1) + ' of ' + MAX_OTP_ATTEMPTS + ' sends used).');
+      // Firebase consumes the reCAPTCHA response when the SMS is sent.
+      // Hide the widget after success; a new challenge is shown only for a resend.
+      $('recaptcha-container').style.display = 'none';
+      showToast('OTP sent');
+      startOtpCooldown();
+    } catch (err) {
+      console.error('Send OTP error:', err && err.code, err && err.message);
+      resetRecaptcha();
+      // A failed send needs a fresh reCAPTCHA challenge.
+      $('recaptcha-container').style.display = 'flex';
+      // Invisible check failed: retry once with the visible "I'm not a robot" box
+      if (recaptchaSize === 'invisible' && err && ['auth/internal-error', 'auth/captcha-check-failed'].includes(err.code)) {
+        recaptchaSize = 'normal';
+        return sendPhoneOtp();
+      }
+      setMsg('phoneMessage', 'error', otpErrorMessage(err));
+      btn.disabled = false;
+      btn.textContent = 'Try again';
+    }
+  }
+
+  // Resend uses a fresh reCAPTCHA challenge. A wrong OTP does not call this
+  // function, so the user can correct the code without solving CAPTCHA again.
+  async function resendPhoneOtp() {
+    if (!phoneConfirmationResult && otpWrongCount < MAX_OTP_WRONG) {
+      // No active SMS verification exists (for example, the previous OTP expired).
+    }
+    resetRecaptcha();
+    $('recaptcha-container').style.display = 'flex';
+    $('verifyOtpBtn').disabled = true;
+    setMsg('phoneMessage', 'info', 'Please complete the security check again to receive a new OTP.');
+    await sendPhoneOtp();
+  }
+
+  // ----- OTP boxes -----
+  const otpBoxes = () => Array.from(document.querySelectorAll('.otp-box'));
+  const getOtp = () => otpBoxes().map((b) => b.value).join('');
+
+  function clearOtp(focus = true) {
+    otpBoxes().forEach((b) => { b.value = ''; b.classList.remove('filled', 'error'); });
+    if (focus && !$('phaseOtp').hidden) otpBoxes()[0].focus();
+  }
+
+  function initOtpBoxes() {
+    const boxes = otpBoxes();
+    boxes.forEach((b, i) => {
+      b.addEventListener('input', () => {
+        b.classList.remove('error');
+        const digits = b.value.replace(/\D/g, '');
+        if (digits.length > 1) {
+          // SMS autofill or paste into one box: spread over the following boxes
+          digits.slice(0, 6 - i).split('').forEach((ch, k) => { boxes[i + k].value = ch; boxes[i + k].classList.add('filled'); });
+          boxes[Math.min(i + digits.length, 5)].focus();
+        } else {
+          b.value = digits;
+          b.classList.toggle('filled', !!digits);
+          if (digits && i < 5) boxes[i + 1].focus();
+        }
+        if (getOtp().length === 6) verifyPhoneOtp();
+      });
+      b.addEventListener('keydown', (e) => {
+        if (e.key === 'Backspace' && !b.value && i > 0) { boxes[i - 1].focus(); boxes[i - 1].value = ''; boxes[i - 1].classList.remove('filled'); }
+        else if (e.key === 'ArrowLeft' && i > 0) boxes[i - 1].focus();
+        else if (e.key === 'ArrowRight' && i < 5) boxes[i + 1].focus();
+        else if (e.key === 'Enter') { e.preventDefault(); verifyPhoneOtp(); }
+      });
+      b.addEventListener('focus', () => b.select());
+    });
+  }
+
+  async function verifyPhoneOtp() {
+    if (otpVerifying) return;
+    const btn = $('verifyOtpBtn');
+    const code = getOtp();
+    if (!phoneConfirmationResult) { setMsg('phoneMessage', 'error', 'Please request an OTP first.'); return; }
+    if (!/^\d{6}$/.test(code)) { setMsg('phoneMessage', 'error', 'Please enter all 6 digits.'); return; }
+
+    otpVerifying = true;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+    let confirmedUser = null;
+    try {
+      const result = await phoneConfirmationResult.confirm(code);
+      confirmedUser = result.user;
+    } catch (err) {
+      console.error('Verify OTP error:', err);
+      otpBoxes().forEach((b) => b.classList.add('error'));
+      if (err && err.code === 'auth/invalid-verification-code') {
+        otpWrongCount++;
+        if (otpWrongCount >= MAX_OTP_WRONG) {
+          phoneConfirmationResult = null;
+          setMsg('phoneMessage', 'error', 'Too many incorrect codes. Please request a new OTP.');
+          $('verifyOtpBtn').disabled = true;
+          const rb = $('resendOtpBtn');
+          if (rb.textContent.indexOf('in') === -1) { rb.disabled = false; }
+        } else {
+          setMsg('phoneMessage', 'error', 'Incorrect OTP (' + otpWrongCount + ' of ' + MAX_OTP_WRONG + ' attempts used). Please try again.');
+        }
+      } else {
+        setMsg('phoneMessage', 'error', otpErrorMessage(err));
+      }
+      clearOtp();
+      otpBoxes().forEach((b) => b.classList.add('error'));
+      otpVerifying = false;
+      btn.innerHTML = '<i class="fas fa-check"></i> Verify phone number';
+      if (phoneConfirmationResult) btn.disabled = false;
+      return;
+    }
+
+    try {
+      await markPhoneVerified(confirmedUser);
+    } catch (err) {
+      console.error('Saving phone verification failed:', err);
+      setMsg('phoneMessage', 'warn', 'Your phone was verified but we could not save it. Please check your connection and press "Resend OTP" to continue.');
+    }
+    otpVerifying = false;
+    btn.innerHTML = '<i class="fas fa-check"></i> Verify phone number';
+    btn.disabled = !phoneConfirmationResult;
+  }
+
+  async function markPhoneVerified(user) {
+    try { await repairProfileIfNeeded(user); } catch (e) { console.warn('Profile repair skipped:', e); }
+
+    await withRetry(() => db.collection('users').doc(user.uid).set({
+      phoneVerified: true,
+      phoneVerifiedAt: new Date().toISOString(),
+      phoneVerifiedMethod: 'captcha+sms_otp',
+      verifiedPhoneNumber: createdUserPhone
+    }, { merge: true }), 3, 800);
+
+    phoneVerifiedLocal = true;
+    phoneConfirmationResult = null;
+    clearInterval(otpCooldownTimer);
+    savePendingVerification();
+
+    setMsg('phoneMessage', '', '');
+    showPhonePhase('Success');
+    setStep(3);
+    showToast('Phone number verified');
+    await sleep(1300);
+    goToEmailStep();
+  }
+
+  // ============================================================
+  // STEP 3: EMAIL (verification link; Yahoo-aware)
+  // ============================================================
+  async function sendFirebaseVerification(user) {
+    const settings = { url: new URL('singup.html?registrationVerified=1', window.location.href).href, handleCodeInApp: false };
+    try {
+      await user.sendEmailVerification(settings);
+    } catch (e) {
+      // If the continue URL is not authorised, fall back to the default template link
+      if (e && ['auth/unauthorized-continue-uri', 'auth/invalid-continue-uri', 'auth/missing-continue-uri'].includes(e.code)) {
+        await user.sendEmailVerification();
+      } else {
+        throw e;
+      }
+    }
+  }
+
+  function startResendCooldown(fromMs) {
+    clearInterval(resendTimer);
+    const total = isStrictProvider(createdUserEmail) ? EMAIL_RESEND_SECONDS_STRICT : EMAIL_RESEND_SECONDS;
+    const btn = $('resendEmailBtn');
+    const tick = () => {
+      const left = total - Math.floor((Date.now() - fromMs) / 1000);
+      if (left <= 0) {
+        clearInterval(resendTimer);
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Resend link';
+        return false;
+      }
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fas fa-clock"></i> Resend in ' + left + 's';
+      return true;
+    };
+    if (tick()) resendTimer = setInterval(tick, 1000);
+  }
+
+  // Sends the verification link. Returns true on success.
+  async function sendVerificationLink(user) {
+    const ref = db.collection('users').doc(user.uid);
+    const btn = $('resendEmailBtn');
+    const strict = isStrictProvider(user.email || createdUserEmail);
+
+    let count = 0;
+    try { const s = await ref.get(); count = (s.exists && s.data().verificationResendCount) || 0; } catch (_) {}
+    if (count >= MAX_VERIFICATION_ATTEMPTS) {
+      setMsg('emailMessage', 'warn', 'Attempt limit reached (' + MAX_VERIFICATION_ATTEMPTS + '). Please check your inbox and spam folder for the verification link.');
+      btn.disabled = true;
+      return false;
+    }
+
+    clearInterval(resendTimer);
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+
+    try {
+      await withRetry(() => sendFirebaseVerification(user), strict ? 3 : 2, 1500, ['auth/too-many-requests']);
+      const now = new Date().toISOString();
+      await ref.set({
+        emailLinkSentAt: now,
+        lastVerificationSentAt: now,
+        verificationResendCount: count + 1,
+        verificationEmailError: '',
+        emailProviderStrict: strict
+      }, { merge: true });
+      setMsg('emailMessage', 'success',
+        'Verification link sent (' + (count + 1) + ' of ' + MAX_VERIFICATION_ATTEMPTS + ').' +
+        (strict ? ' Yahoo can take a few minutes, so please also check Spam and Bulk.' : ''));
+      startResendCooldown(Date.now());
+      return true;
+    } catch (err) {
+      const reason = ((err && err.code) || '') + ' ' + ((err && err.message) || '');
+      console.error('Verification email failed:', reason);
+      ref.set({ verificationEmailError: reason.trim().substring(0, 300) }, { merge: true }).catch(() => {});
+      setMsg('emailMessage', 'error',
+        err && err.code === 'auth/too-many-requests'
+          ? 'Too many emails requested. Please wait a few minutes and try again.'
+          : 'We could not send the verification link: ' + ((err && err.message) || 'unknown error') + ' Please press "Resend link".');
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fas fa-paper-plane"></i> Resend link';
+      return false;
+    }
+  }
+
+  async function goToEmailStep() {
+    showPanel('panelEmail', 3);
+    $('verifyEmailDisplay').textContent = createdUserEmail;
+
+    const yahooTip = $('yahooTip');
+    const senderAddress = $('senderAddress');
+    if (yahooTip) yahooTip.hidden = !isStrictProvider(createdUserEmail);
+    if (senderAddress) senderAddress.textContent = 'noreply@' + firebaseConfig.authDomain;
+
+    const retryBtn = $('retryWelcomeBtn');
+    if (retryBtn) retryBtn.hidden = true;
+    setMsg('emailMessage', '', '');
+
+    const user = auth.currentUser;
+    if (!user) {
+      setMsg('emailMessage', 'error', 'Your session has expired. Please return to this page and sign in with the same account to resume verification.');
+      return;
+    }
+
+    if (user.emailVerified) { await finalizeRegistration(user); return; }
+    startEmailPolling();
+
+    let d = {};
+    try { const snap = await db.collection('users').doc(user.uid).get(); d = snap.exists ? snap.data() : {}; } catch (_) {}
+
+    if (!d.emailLinkSentAt) {
+      await sendVerificationLink(user);
+    } else {
+      setMsg('emailMessage', 'info', 'A verification link was already sent. Open that email and click Verify Email. This page will continue automatically.');
+      startResendCooldown(d.lastVerificationSentAt ? Date.parse(d.lastVerificationSentAt) || Date.now() : Date.now());
+    }
+  }
+
+  async function resendVerificationEmail() {
+    const user = auth.currentUser;
+    if (!user) {
+      setMsg('emailMessage', 'error', 'Your session has expired. Please return to this page and sign in with the same account to resume verification.');
+      return;
+    }
+    if (REQUIRE_PHONE_VERIFICATION && !phoneVerifiedLocal) {
+      setMsg('emailMessage', 'warn', 'Please verify your phone number first.');
+      return;
+    }
+    await sendVerificationLink(user);
+  }
+
+  function startEmailPolling() {
+    stopEmailPolling();
+    emailPollTimer = setInterval(() => checkEmailVerified(), EMAIL_POLL_MS);
+  }
+  function stopEmailPolling() { clearInterval(emailPollTimer); emailPollTimer = null; }
+
+  async function checkEmailVerified() {
+    if (finalizing) return;
+    const user = auth.currentUser;
+    if (!user) return;
+    try {
+      await user.reload();
+      if (user.emailVerified) {
+        stopEmailPolling();
+        await finalizeRegistration(user);
+      }
+    } catch (err) {
+      console.error('Automatic email verification check failed:', err);
+    }
+  }
+
+  // When the user returns from their email app, check immediately (no Continue button).
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && $('panelEmail').classList.contains('active')) checkEmailVerified();
+  });
+
+  // ============================================================
+  // FINAL: phone + email verified -> welcome email -> login page
+  // ============================================================
+  async function finalizeRegistration(user) {
+    if (finalizing) return;
+    if (REQUIRE_PHONE_VERIFICATION && !phoneVerifiedLocal) { goToPhoneStep(); return; }
+    finalizing = true;
+    stopEmailPolling();
+    clearInterval(resendTimer);
+
+    try { await user.reload(); } catch (_) {}
+    if (!user.emailVerified) {
+      finalizing = false;
+      startEmailPolling();
+      return;
+    }
+
+    const ref = db.collection('users').doc(user.uid);
+    let d = {};
+    try {
+      await user.getIdToken(true);
+      await withRetry(() => ref.set({
+        emailVerified: true,
+        phoneVerified: true,
+        emailVerifiedAt: new Date().toISOString()
+      }, { merge: true }), 3, 800);
+      const snap = await ref.get();
+      d = snap.exists ? snap.data() : {};
+    } catch (e) {
+      console.error('Could not update verified status:', e);
+      setMsg('emailMessage', 'error', 'Your email is verified, but we could not save the verification status. Please check your connection and wait here.');
+      finalizing = false;
+      startEmailPolling();
+      return;
+    }
+
+    let welcomeSent = d.welcomeEmailSent === true;
+    if (!welcomeSent) {
+      const pending = readPendingProfile();
+      const fd = (pending && pending.uid === user.uid && pending.formData) || {};
+      const fullName = d.fullName || [fd.firstName, fd.middleName, fd.surname].filter(Boolean).join(' ') || user.email;
+      welcomeSent = await sendWelcomeEmailSafe(
+        user.uid,
+        d.email || user.email || createdUserEmail,
+        fullName,
+        d.firstName || fd.firstName || fullName,
+        d.applicationId || ('GM-' + user.uid.substring(0, 8).toUpperCase())
+      );
+    }
+
+    if (!welcomeSent) {
+      setMsg('emailMessage', 'error', 'Your email is verified, but the welcome email could not be sent. Please check your connection and retry. The login page will stay locked until the welcome email is sent.');
+      const retryBtn = $('retryWelcomeBtn');
+      if (retryBtn) retryBtn.hidden = false;
+      finalizing = false;
+      return;
+    }
+
+    const retryDoneBtn = $('retryWelcomeBtn');
+    if (retryDoneBtn) retryDoneBtn.hidden = true;
+    clearPendingVerification();
+    clearPendingProfile();
+    $('doneText').textContent = 'Your phone number and email are verified. Your welcome email has been sent to ' + (d.email || user.email || createdUserEmail) + '.';
+    showPanel('panelDone', 4);
+    showToast('Welcome email sent. Registration complete.');
+    try { await auth.signOut(); } catch (_) {}
+    setTimeout(redirectToLogin, 3000);
+  }
+
+  async function retryWelcomeEmail() {
+    const user = auth.currentUser;
+    if (!user) {
+      setMsg('emailMessage', 'error', 'Your session has expired. Please reopen this signup page to resume.');
+      return;
+    }
+    const retryBtn = $('retryWelcomeBtn');
+    if (retryBtn) retryBtn.hidden = true;
+    await finalizeRegistration(user);
+  }
+
+  // ============================================================
+  // PENDING VERIFICATION (localStorage) + FLOW CONTROL
+  // ============================================================
+  const PENDING_KEY = 'gm_pending_verification';
+  const PENDING_MAX_AGE_MS = 24 * 60 * 60 * 1000;
+
+  function savePendingVerification() {
+    try {
+      localStorage.setItem(PENDING_KEY, JSON.stringify({
+        email: createdUserEmail, uid: createdUserUid, phone: createdUserPhone,
+        phoneVerified: phoneVerifiedLocal, wrong: captchaWrongCount, savedAt: Date.now()
+      }));
+    } catch (_) {}
+  }
+  function clearPendingVerification() { try { localStorage.removeItem(PENDING_KEY); } catch (_) {} }
+  function readPendingVerification() {
+    try {
+      const d = JSON.parse(localStorage.getItem(PENDING_KEY) || 'null');
+      if (!d || !d.email || !d.uid || !d.phone || (Date.now() - d.savedAt) > PENDING_MAX_AGE_MS) {
+        clearPendingVerification();
+        return null;
+      }
+      return d;
+    } catch (_) { return null; }
+  }
+
+  // Decides which step to show next
+  function enterFlow() {
+    flowStarted = true;
+    savePendingVerification();
+    if (phoneVerifiedLocal || !REQUIRE_PHONE_VERIFICATION) goToEmailStep();
+    else goToPhoneStep();
+  }
+
+  // Restore an unfinished verification after a refresh. Waits for Firebase to restore the session first.
+  auth.onAuthStateChanged(async (u) => {
+  if (!u || signupInProgress) return;
+  if (flowStarted) return;
+
+  try {
+    await u.reload();
+
+    // Get saved user profile from Firestore
+    const snap = await db.collection('users').doc(u.uid).get();
+    if (!snap.exists) return;
+
+    const d = snap.data() || {};
+
+    // Repair incomplete profile if saved form data exists
+    await repairProfileIfNeeded(u);
+
+    // Read local pending verification data if available
+    const p = readPendingVerification();
+
+    // Restore account details
+    createdUserUid = u.uid;
+    createdUserEmail = cleanEmail(
+      u.email || d.email || (p && p.email) || ''
+    );
+
+    createdUserPhone =
+      u.phoneNumber ||
+      d.verifiedPhoneNumber ||
+      d.phoneNumber ||
+      (p && p.phone) ||
+      '';
+
+    if (!createdUserEmail || !createdUserPhone) return;
+
+    // Restore CAPTCHA attempts
+    captchaWrongCount = Math.max(
+      Number(d.phoneCaptchaWrongCount || 0),
+      Number(p && p.wrong || 0)
+    );
+
+    // Restore phone verification status
+    phoneVerifiedLocal = !!(
+      (u.phoneNumber && u.phoneNumber === createdUserPhone) ||
+      (
+        d.phoneVerified === true &&
+        (
+          !d.verifiedPhoneNumber ||
+          d.verifiedPhoneNumber === createdUserPhone
+        )
+      )
+    );
+
+    // Save recovered details locally
+    savePendingVerification();
+
+    // Continue from the correct verification step
+    if (!flowStarted) {
+      enterFlow();
+
+      showToast(
+        phoneVerifiedLocal
+          ? 'Account restored. Continue email verification.'
+          : 'Account restored. Continue phone verification.'
+      );
+    }
+
+  } catch (err) {
+    console.error('Registration recovery error:', err);
+  }
+});
+
+  async function startOver() {
+    clearPendingVerification();
+    try { await auth.signOut(); } catch (_) {}
+    window.location.reload();
+  }
+
+  // ============================================================
+  // STEP 1: SIGNUP HANDLER (profile guaranteed: retry -> rollback -> repair)
+  // ============================================================
+  function resetSignupButton() {
+    $('signupLoading').style.display = 'none';
+    const b = $('signupBtn');
+    b.disabled = false;
+    b.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+  }
+
+  function failSignup(msg) {
+    const el = $('signupError');
+    el.textContent = msg;
+    el.style.display = 'block';
+  }
+
+  async function handleSignup(e) {
+    e.preventDefault();
+    if (signupInProgress) return;
+
+    $('signupError').style.display = 'none';
+    $('signupError').textContent = '';
+
+    if (!isPhotoUploaded) {
+      $('photoRequiredMsg').classList.add('show');
+      failSignup('Please upload a profile photo.');
+      return;
+    }
+
+    const firstName = cleanName($('signupFirstName').value);
+    const middleName = cleanName($('signupMiddleName').value);
+    const surname = cleanName($('signupSurname').value);
+    const email = cleanEmail($('signupEmail').value);
+    const password = $('signupPassword').value;
+    const confirmPassword = $('signupConfirmPassword').value;
+
+    const countrySelect = $('countryCodeSelect');
+    const countryCode = countrySelect.options[countrySelect.selectedIndex].value;
+    const phoneDigits = $('signupPhone').value.trim().replace(/\D/g, '').replace(/^0+/, '');
+    const phoneNumber = countryCode + phoneDigits;
+
+    if (!firstName || !surname) return failSignup('First name and surname are required.');
+    if (password !== confirmPassword) return failSignup('Passwords do not match.');
+    if (password.length < 6) return failSignup('Password must be at least 6 characters long.');
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return failSignup('Please enter a valid email address.');
+    if (!phoneDigits || phoneDigits.length < 6) return failSignup('Please enter a valid phone number.');
+    if (countryCode === '+91' && phoneDigits.length !== 10) return failSignup('Please enter a valid 10-digit Indian mobile number.');
+
+    const formData = { firstName, middleName, surname, email, phoneNumber, profilePhoto: profilePhotoDataURL || null };
+
+    signupInProgress = true;
+    $('signupLoading').style.display = 'block';
+    $('signupBtn').disabled = true;
+    $('signupBtn').innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating...';
+
+    try {
+      // 1) Create the Auth account
+      await auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL);
+      const cred = await auth.createUserWithEmailAndPassword(email, password);
+      const newUser = cred.user;
+      createdUserEmail = email;
+      createdUserUid = newUser.uid;
+      createdUserPhone = phoneNumber;
+
+      // 2) Safety net BEFORE the Firestore write
+      savePendingProfile(newUser.uid, formData);
+
+      // 3) Save the FULL profile (with retries). Roll back if impossible
+      try {
+        await saveProfileSafe(newUser.uid, formData, {}, true);
+      } catch (dbErr) {
+        console.error('Profile save failed, rolling back:', dbErr);
+        let rolledBack = false;
+        try { await newUser.delete(); rolledBack = true; } catch (_) {}
+        if (rolledBack) {
+          clearPendingProfile();
+          createdUserUid = ''; createdUserEmail = ''; createdUserPhone = '';
+        }
+        throw new Error('We could not save your details. Please check your internet connection and try again.');
+      }
+      clearPendingProfile();
+
+      // 4) Continue to phone verification. The email link and the registration email come later.
+      phoneVerifiedLocal = false;
+      captchaWrongCount = 0;
+      signupInProgress = false;
+      resetSignupButton();
+      enterFlow();
+      showToast('Account created. Now verify your phone number.');
+
+    } catch (err) {
+      console.error('Signup error:', err && err.message);
+
+      // Email already registered: sign in, repair profile, continue where they left off
+      if (err && err.code === 'auth/email-already-in-use') {
+        try {
+          const existingCred = await auth.signInWithEmailAndPassword(email, password);
+          const existingUser = existingCred.user;
+          await existingUser.reload();
+
+          const userDocRef = db.collection('users').doc(existingUser.uid);
+          const userDocSnap = await userDocRef.get();
+          const existingData = userDocSnap.exists ? userDocSnap.data() : {};
+
+          const savedPhone = existingUser.phoneNumber || existingData.verifiedPhoneNumber || existingData.phoneNumber || '';
+          const phoneChanged = savedPhone !== phoneNumber;
+          const phoneAlreadyDone = !phoneChanged && (!!existingUser.phoneNumber || existingData.phoneVerified === true);
+
+          if (!isProfileComplete(existingData)) {
+            await saveProfileSafe(existingUser.uid, formData, existingData, !userDocSnap.exists);
+          }
+          clearPendingProfile();
+
+          if (existingUser.emailVerified && (phoneAlreadyDone || !REQUIRE_PHONE_VERIFICATION)) {
+            await auth.signOut();
+            failSignup('This email address is already registered. Please log in.');
+          } else {
+            createdUserEmail = email;
+            createdUserUid = existingUser.uid;
+            createdUserPhone = phoneNumber;
+            phoneVerifiedLocal = phoneAlreadyDone;
+            captchaWrongCount = phoneChanged ? 0 : (existingData.phoneCaptchaWrongCount || 0);
+
+            if (phoneChanged) {
+              await userDocRef.set({
+                phoneNumber, phoneVerified: false, phoneCaptchaWrongCount: 0, verifiedPhoneNumber: ''
+              }, { merge: true });
+            }
+            signupInProgress = false;
+            resetSignupButton();
+            enterFlow();
+            showToast('Please complete the verification steps.');
+            return;
+          }
+        } catch (innerErr) {
+          console.error('Existing-user check error:', innerErr);
+          failSignup('This email address is already registered. Please log in or use the correct password.');
+        }
+        signupInProgress = false;
+        resetSignupButton();
+        return;
+      }
+
+      failSignup((err && err.message) || 'Signup failed. Please try again.');
+      signupInProgress = false;
+      resetSignupButton();
+    }
+  }
+
+  // ============================================================
+  // DOM READY
+  // ============================================================
+  document.addEventListener('DOMContentLoaded', function () {
+    populateCountrySelect();
+    initOtpBoxes();
+    $('captchaInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); verifyPhoneCaptcha(); }
+    });
+    setStep(1);
+  });
+</script>
+
+</body>
+</html>
